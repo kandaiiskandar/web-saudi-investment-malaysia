@@ -18,3 +18,13 @@ npm-debug.log*
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Temporary SSR bundle and local draft builds (never deploy)
+dist-ssr/
+dist-draft/
+
+# Large local QA / discovery artefacts (kept on disk, not in Git — D-28)
+docs/discovery/screenshots/
+docs/discovery/raw/
+docs/qa/screenshots/*.png
+docs/qa/phase-3.1/*.png

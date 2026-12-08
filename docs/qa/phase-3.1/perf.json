@@ -1,0 +1,128 @@
+[
+ {
+  "profile": "mobile",
+  "vitals": {
+   "lcp": {
+    "t": 628,
+    "el": "IMG hero-global-investment-mobile-480.avif"
+   },
+   "cls": 0,
+   "fcp": 580,
+   "load": 1195
+  },
+  "clsAfterScroll": 0,
+  "onLoad": {
+   "requests": 11,
+   "totalKB": 173.9,
+   "byTypeKB": {
+    "html": 6,
+    "image": 54.7,
+    "css": 4.1,
+    "font": 42.3,
+    "js": 66.8
+   },
+   "thirdParty": [],
+   "hero": [
+    "hero-global-investment-mobile-480.avif 13.3KB"
+   ],
+   "images": [
+    "hero-global-investment-mobile-480.avif 13.3KB",
+    "sig-logo-reference-350x90.png 13.9KB",
+    "card-about-sig-400.avif 9.2KB",
+    "card-investment-thesis-400.avif 4KB",
+    "card-global-presence-400.avif 3KB",
+    "banner-strategic-collaboration-640.avif 8KB",
+    "favicon-emblem-32.png 3.4KB"
+   ]
+  },
+  "afterScroll": {
+   "requests": 13,
+   "totalKB": 198.1,
+   "byTypeKB": {
+    "html": 6,
+    "image": 79,
+    "css": 4.1,
+    "font": 42.3,
+    "js": 66.8
+   },
+   "thirdParty": [],
+   "hero": [
+    "hero-global-investment-mobile-480.avif 13.3KB"
+   ],
+   "images": [
+    "hero-global-investment-mobile-480.avif 13.3KB",
+    "sig-logo-reference-350x90.png 13.9KB",
+    "card-about-sig-400.avif 9.2KB",
+    "card-investment-thesis-400.avif 4KB",
+    "card-global-presence-400.avif 3KB",
+    "banner-strategic-collaboration-640.avif 8KB",
+    "favicon-emblem-32.png 3.4KB",
+    "banner-corporate-growth-640.avif 15.3KB",
+    "banner-sustainable-future-640.avif 8.9KB"
+   ]
+  }
+ },
+ {
+  "profile": "desktop",
+  "vitals": {
+   "lcp": {
+    "t": 64,
+    "el": "IMG hero-global-investment-1536.avif"
+   },
+   "cls": 0,
+   "fcp": 64,
+   "load": 40
+  },
+  "clsAfterScroll": 0,
+  "onLoad": {
+   "requests": 11,
+   "totalKB": 235.1,
+   "byTypeKB": {
+    "html": 6,
+    "image": 115.9,
+    "font": 42.3,
+    "css": 4.1,
+    "js": 66.8
+   },
+   "thirdParty": [],
+   "hero": [
+    "hero-global-investment-1536.avif 70KB"
+   ],
+   "images": [
+    "hero-global-investment-1536.avif 70KB",
+    "sig-logo-reference-350x90.png 13.9KB",
+    "card-about-sig-400.avif 9.2KB",
+    "card-investment-thesis-400.avif 4KB",
+    "card-global-presence-400.avif 3KB",
+    "banner-strategic-collaboration-900.avif 12.5KB",
+    "favicon-emblem-32.png 3.4KB"
+   ]
+  },
+  "afterScroll": {
+   "requests": 13,
+   "totalKB": 360.3,
+   "byTypeKB": {
+    "html": 6,
+    "image": 241.2,
+    "font": 42.3,
+    "css": 4.1,
+    "js": 66.8
+   },
+   "thirdParty": [],
+   "hero": [
+    "hero-global-investment-1536.avif 70KB"
+   ],
+   "images": [
+    "hero-global-investment-1536.avif 70KB",
+    "sig-logo-reference-350x90.png 13.9KB",
+    "card-about-sig-400.avif 9.2KB",
+    "card-investment-thesis-400.avif 4KB",
+    "card-global-presence-400.avif 3KB",
+    "banner-strategic-collaboration-900.avif 12.5KB",
+    "favicon-emblem-32.png 3.4KB",
+    "banner-corporate-growth-1536.avif 69.2KB",
+    "banner-sustainable-future-1920.avif 56KB"
+   ]
+  }
+ }
+]

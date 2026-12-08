@@ -1,45 +1,32 @@
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Contact', href: '#contact' },
-]
+import { SkipLink } from './components/layout/SkipLink'
+import { Header } from './components/layout/Header'
+import { Footer } from './components/layout/Footer'
+import { Hero } from './components/home/Hero'
+import { Introduction } from './components/home/Introduction'
+import { FeatureCards } from './components/home/FeatureCards'
+import { MediaBand } from './components/home/MediaBand'
+import { AboutUs } from './components/home/AboutUs'
+import { InvestmentStrategy } from './components/home/InvestmentStrategy'
+import { InvestmentSectors } from './components/home/InvestmentSectors'
 
-function App() {
-  const year = new Date().getFullYear()
-
+/** Homepage composition. Section order is fixed by the approved design (brief §9). */
+export default function App() {
   return (
-    <div className="page">
-      <header className="navbar">
-        <div className="container navbar-inner">
-          <a href="#home" className="brand">
-            MySite
-          </a>
-          <nav aria-label="Main navigation">
-            <ul className="nav-links">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </header>
-
-      <main id="home" className="hero">
-        <div className="container hero-inner">
-          <span className="badge">Deployment test</span>
-          <h1>Hello, World!</h1>
-          <p className="subtitle">My website is successfully deployed.</p>
-        </div>
+    <>
+      <SkipLink />
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Introduction />
+        <FeatureCards />
+        <MediaBand id="collaboration" />
+        <AboutUs />
+        <MediaBand id="growth" />
+        <InvestmentStrategy />
+        <MediaBand id="sustainability" />
+        <InvestmentSectors />
       </main>
-
-      <footer id="contact" className="footer">
-        <div className="container">
-          <p>&copy; {year} MySite. All rights reserved.</p>
-        </div>
-      </footer>
-    </div>
+      <Footer />
+    </>
   )
 }
-
-export default App

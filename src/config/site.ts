@@ -1,0 +1,57 @@
+import type { Governed } from './types'
+
+/** Canonical production origin (Phase 3 brief §3). Not a corporate claim; used for absolute URLs. */
+export const SITE_ORIGIN = 'https://saudiinvestmentgroupmalaysia.com'
+export const SITE_URL = `${SITE_ORIGIN}/`
+
+export const LOCALE = { htmlLang: 'en-MY', ogLocale: 'en_MY' } as const
+export const THEME_COLOR = '#265174'
+
+/** C-01 — proposed display name. Pending client confirmation (OQ 3). */
+export const displayName: Governed<string> = {
+  value: 'Saudi Investment Group Malaysia',
+  approval: {
+    status: 'draft',
+    matrixId: 'C-01',
+    note: 'Local draft display name from the Phase 3 brief; client has not confirmed the name.',
+  },
+  source: 'Phase 3 brief §9 (local draft display name)',
+}
+
+/** C-03 — short name used by the original site. */
+export const shortName: Governed<string> = {
+  value: 'SIG',
+  approval: { status: 'draft', matrixId: 'C-03', note: 'Original wording; usage on the Malaysian domain not yet confirmed.' },
+  source: 'discovery:home-intro-heading (saudi-investment-group.com, captured 2026-12-08)',
+}
+
+/** C-02 — Malaysian legal entity name / SSM number. Unknown; never rendered until approved. */
+export const legalName: Governed<string | null> = {
+  value: null,
+  approval: { status: 'pending', matrixId: 'C-02', note: 'No Malaysian legal entity information supplied (OQ 1).' },
+  source: 'none — awaiting client',
+}
+
+/**
+ * C-04 — relationship between the Malaysian entity and Saudi Investment Group.
+ * Not rendered anywhere. Until approved, About Us is attributed to the original group.
+ */
+export const relationshipWording: Governed<string | null> = {
+  value: null,
+  approval: { status: 'pending', matrixId: 'C-04', note: 'Branch / subsidiary / affiliate / representative / licensee unknown (OQ 2).' },
+  source: 'none — awaiting client and counsel',
+}
+
+/** C-16 — copyright holder shown in the footer. */
+export const copyrightHolder: Governed<string> = {
+  value: 'Saudi Investment Group Malaysia',
+  approval: { status: 'draft', matrixId: 'C-16', note: 'Depends on C-01/C-02.' },
+  source: 'Phase 2 draft (CONTENT_APPROVAL_MATRIX C-16)',
+}
+
+/** C-22 — original tagline, preserved exactly. */
+export const tagline: Governed<string> = {
+  value: 'INVEST. IMPROVE. INNOVATE.',
+  approval: { status: 'draft', matrixId: 'C-22', note: 'Original identity wording; reuse on the Malaysian domain to be confirmed with C-19.' },
+  source: 'discovery:home-tagline (saudi-investment-group.com, captured 2026-12-08)',
+}

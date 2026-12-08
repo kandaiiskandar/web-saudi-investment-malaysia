@@ -1,0 +1,650 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-08T15:52:48.364Z",
+  "extractionDate": "2026-12-08",
+  "referenceSite": "https://www.saudi-investment-group.com/",
+  "newDomain": "https://saudiinvestmentgroupmalaysia.com/",
+  "officialCompanyName": {
+    "asDisplayed": "SAUDI INVESTMENT GROUP",
+    "inBodyCopy": "Saudi Investment Group (SIG)",
+    "malaysianLegalEntity": null
+  },
+  "verificationStatusValues": {
+    "verified-on-source": "Text captured verbatim from the rendered page on the extraction date. Not independently verified as factually true.",
+    "verified-broken-link": "Link exists on source but target returns 404.",
+    "unavailable-404": "URL returns HTTP 404.",
+    "not-found-on-source": "Not present anywhere on the scraped pages."
+  },
+  "scopeValues": {
+    "original-corporate": "Content about the original Saudi Investment Group.",
+    "original-corporate-saudi": "Specific to Saudi Arabia; must not be presented as Malaysian.",
+    "original-corporate-personnel": "Personal information about named individuals.",
+    "malaysia-operations": "Malaysia-specific information (none found on source)."
+  },
+  "items": [
+    {
+      "id": "home-brand-name",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Header",
+      "contentType": "company-name",
+      "originalText": "SAUDI INVESTMENT GROUP",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false,
+      "notes": "Logo alt text and <title>. Body copy uses \"Saudi Investment Group (SIG)\"."
+    },
+    {
+      "id": "home-nav",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Header",
+      "contentType": "navigation",
+      "originalText": [
+        "HOME",
+        "INVESTMENT THESIS",
+        "WHERE WE ARE",
+        "EXECUTIVE TEAM",
+        "CONTACT US"
+      ],
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-hero",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Hero (video)",
+      "contentType": "media",
+      "originalText": "[No text. Autoplay muted looping background video HOME-PAGE-A-SIG.mp4]",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-intro-heading",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Intro",
+      "contentType": "heading",
+      "originalText": "SIG",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-tagline",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Intro",
+      "contentType": "tagline",
+      "originalText": "INVEST. IMPROVE. INNOVATE.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-cards",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Feature cards",
+      "contentType": "cards",
+      "originalText": [
+        {
+          "label": "ABOUT SIG",
+          "href": "https://www.saudi-investment-group.com/#aboutus"
+        },
+        {
+          "label": "INVESTMENT THESIS",
+          "href": "https://www.saudi-investment-group.com/investment-thesis"
+        },
+        {
+          "label": "WHERE WE ARE",
+          "href": "https://www.saudi-investment-group.com/where-we-are/"
+        }
+      ],
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-about-heading",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "About Us",
+      "contentType": "heading",
+      "originalText": "ABOUT US",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-about-p1",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "About Us",
+      "contentType": "corporate-description",
+      "originalText": "Saudi Investment Group (SIG) is a leading global investment vehicle with assets under management in the sectors of healthcare, sports & leisure, real estate (commercial & residential).",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Superlative \"leading global\" and AUM claim are unverifiable here; confirm before reuse, and confirm whether it applies to the Malaysian entity."
+    },
+    {
+      "id": "home-about-p2",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "About Us",
+      "contentType": "corporate-description",
+      "originalText": "SIG offers a range of alternative and traditional investment strategies to investors (institutional and private) around the world.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Offering investment strategies to investors may be a regulated activity in Malaysia (Securities Commission). Confirm licensing status before reuse on the Malaysian domain."
+    },
+    {
+      "id": "home-about-p3",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "About Us",
+      "contentType": "corporate-history",
+      "originalText": "Founded in 2014, the Company seeks to provide its investors with risk-adjusted returns in a management structure that closely aligns the interests of investors and managers. SIG has continued to evolve from a dedicated private equity investment firm to a diversified asset management company.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Founding year 2014 applies to the original Saudi entity; Malaysian entity founding date unknown."
+    },
+    {
+      "id": "home-strategy-heading",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Investment Strategy",
+      "contentType": "heading",
+      "originalText": "INVESTMENT STRATEGY",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-strategy-subheading",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Investment Strategy",
+      "contentType": "heading",
+      "originalText": "The Strategy",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-strategy-p",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Investment Strategy",
+      "contentType": "investment-philosophy",
+      "originalText": "SIG’s principals believe that attractive opportunities are found not by slavishly following the latest fashions in investing, but rather by solid due diligence and attention to fundamentals.\nThus, it largely avoided global investment trends that easily meltdown and continues to invest in:",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false,
+      "notes": "Contains a grammar issue (\"easily meltdown\"); propose light copy-edit only with client approval."
+    },
+    {
+      "id": "home-strategy-list",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Investment Strategy",
+      "contentType": "investment-sectors",
+      "originalText": [
+        "Healthcare (which in the past had represented and will continue to represent the largest single segment of SIG’s investment portfolio)",
+        "Real Estate (residential & commercial)"
+      ],
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-strategy-cta",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Investment Strategy",
+      "contentType": "cta",
+      "originalText": {
+        "label": "READ MORE",
+        "href": "https://www.saudi-investment-group.com/investment-strategy/",
+        "httpStatus": 404
+      },
+      "verificationStatus": "verified-broken-link",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false,
+      "notes": "Target returns 404. The matching content lives on /investment-thesis/."
+    },
+    {
+      "id": "home-invest-in-heading",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Invest In",
+      "contentType": "heading",
+      "originalText": "INVEST IN",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-invest-in-sectors",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Invest In",
+      "contentType": "investment-sectors",
+      "originalText": [
+        {
+          "name": "Healthcare",
+          "originalIcon": "FontAwesome 4 fa-plus-square"
+        },
+        {
+          "name": "Real Estate",
+          "originalIcon": "FontAwesome 4 fa-home"
+        },
+        {
+          "name": "Sports",
+          "originalIcon": "FontAwesome 4 fa-futbol-o"
+        },
+        {
+          "name": "Marine Services & Oil Trading",
+          "originalIcon": "FontAwesome 4 fa-suitcase"
+        },
+        {
+          "name": "Technology",
+          "originalIcon": "FontAwesome 4 fa-windows"
+        },
+        {
+          "name": "Agriculture",
+          "originalIcon": "FontAwesome 4 fa-snowflake-o"
+        },
+        {
+          "name": "Renewable Energy",
+          "originalIcon": "FontAwesome 4 fa-bolt"
+        },
+        {
+          "name": "Financial Services",
+          "originalIcon": "FontAwesome 4 fa-money"
+        },
+        {
+          "name": "Commodities (mainly in physical trading)",
+          "originalIcon": "FontAwesome 4 fa-clone"
+        },
+        {
+          "name": "Food & Beverages",
+          "originalIcon": "FontAwesome 4 fa-tag"
+        },
+        {
+          "name": "Hospitality",
+          "originalIcon": "FontAwesome 4 fa-bus"
+        },
+        {
+          "name": "Mines & Minerals",
+          "originalIcon": "FontAwesome 4 fa-tint"
+        }
+      ],
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "12 sectors on the homepage differ from the 11 listed on /investment-thesis/ (thesis adds Marine International Services, Naval Services & Maritime Administration, Other opportunities; omits Technology, Food & Beverages, Hospitality). Confirm the canonical list for Malaysia."
+    },
+    {
+      "id": "home-footer-columns",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Footer",
+      "contentType": "navigation",
+      "originalText": {
+        "ABOUT SIG": [
+          "Home (href=\"#\")",
+          "Language switcher (GTranslate)"
+        ],
+        "THE COMPANY": [
+          "Careers",
+          "Leadership Team",
+          "Contact Us",
+          "Disclaimer",
+          "Privacy Policy"
+        ],
+        "INVESTMENT STRATEGY": [
+          "Investment Strategy (404)",
+          "SIG Services (404)"
+        ]
+      },
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": false
+    },
+    {
+      "id": "home-footer-address",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Footer",
+      "contentType": "contact-information",
+      "originalText": "Almurjan Tower\nPrince Sultan Street\nP.O.Box\nJeddah 21352\nKingdom of Saudi Arabia\nEmail : info@sig.world",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate-saudi",
+      "requiresClientConfirmation": true,
+      "notes": "Saudi head-office address. Must NOT be presented as a Malaysian address. \"P.O.Box\" has no number. Malaysian address/phone/email unknown."
+    },
+    {
+      "id": "home-copyright",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/",
+      "page": "Home",
+      "section": "Footer",
+      "contentType": "copyright",
+      "originalText": "© 2020 SAUDI INVESTMENT GROUP. All rights reserved",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Static year 2020. Legal entity name for Malaysia unknown."
+    },
+    {
+      "id": "thesis-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/investment-thesis/",
+      "page": "Investment Thesis",
+      "section": "Full page",
+      "contentType": "page-text",
+      "originalText": "Invest. Improve. Innovate.\n\nSIG (Saudi Investment Group) is an investment group that:\n\ninvests in assets & closely manages its participations,\nprovides corporate finance, management & strategy advisory services to third parties.\n\nSaudi Investment Group (SIG) is a leading global investment vehicle with assets under management in the sectors of healthcare, sports & leisure, real estate (commercial & residential).\n\nSIG offers a range of alternative and traditional investment strategies to investors (institutional and private) around the world.\n\nFounded in 2014, the Company seeks to provide its investors with risk-adjusted returns in a management structure that closely aligns the interests of investors and managers. SIG has continued to evolve from a dedicated private equity investment firm to a diversified asset management company.\n\nSIG’s core competencies include:\n\nAsset-Based: SIG invests, mainly in asset-based business and brings significant experience in investing broadly and deeply in a diverse set of asset types. SIG’s expertise extends to pricing, owning, financing and overseeing the management of physical & financial assets ranging from real estate and capital assets to financial assets secured by diversified long-term cash flows.\n\nIndustry Knowledge: SIG has deep knowledge of the industries in which it invests. In the course of executing investments and operating portfolio companies, Saudi Investment Group has developed a team of investment professionals with significant sector-specific expertise and relationships with leading companies, institutions, family offices, HNWI & UHNWI worldwide.\n\nOperations Management: SIG has refined a set of tools for assessing operational, structural and strategic challenges. These tools allow SIG to engage in and extract value from complex investments.\n\nCorporate Mergers and Acquisitions: Our experience in mergers and acquisitions enables us to work with corporate boards of directors, management and various stakeholders in order to determine optimal structuring and execution of an investment.\n\nCapital Markets: SIG has capital markets expertise & knowledge and has the capacity in securing low-cost, low-risk financing for its investments by accessing international capital markets (debt & equity).\n\nThe Strategy\n\nSIG’s principals believe that attractive opportunities are found not by slavishly following the latest fashions in investing, but rather by solid due diligence and attention to fundamentals.\nThus, it largely avoided global investment trends that easily meltdown and continues to invest in:\n\nHealthcare (which in the past had represented and will continue to represent the largest single segment of SIG’s investment portfolio)\nReal Estate (residential & commercial)\nSports\nMarine International Services\nNaval Services & Maritime Administration\nAgriculture\nRenewable Energy\nFinancial Services\nCommodities (mainly in physical trading)\nMines & Minerals\nOther opportunities, which address continuing persistent societal needs or wants\nSIG’s Investment Criteria\n\nCommitted Management\nSIG looks for high-caliber teams with industry experience and a demonstrated ability to deliver results. Management must have meaningful financial stakes in the success of the company. If a management team needs to be supplemented but is otherwise strong, SIG will assist in identifying and recruiting additional management talent.\n\nCompetitive Advantage\nSIG looks for proprietary advantages or discontinuities that can be exploited for financial gain. They may consist of unique intellectual property, dominant product lines, valuable commercial relationships, or technological advantages and a proven business model with above average growth opportunities.\n\nAttractive Exit\nClose attention is paid to the way in which SIG can realize a gain on each transaction. Each portfolio company has its own particular situation and circumstances, and SIG examines likely exit possibilities before investing.\n\nSize, Stage and Sector\nSIG’s investment ticket is between $2 million to $25 million, in companies and or projects and prefers to invest alongside other strong financial players to provide maximum value to the company and to ensure the availability of adequate growth capital.\n\nSIG introduces its limited partners to opportunities that may have investment requirements larger than it feels comfortable underwriting. SIG considers opportunities from early-stage to later-stage growth capital and PE\nWe are geography agnostic, but we do prefer and we have previous experience in Emerging and Frontier workers",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Includes core competencies, strategy list, investment criteria and ticket size ($2 million to $25 million). Ticket size and \"limited partners\" wording are financial claims that need confirmation for Malaysia. Last sentence ends with \"Emerging and Frontier workers\" (likely a typo for \"markets\")."
+    },
+    {
+      "id": "where-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/where-we-are/",
+      "page": "Where We Are",
+      "section": "Full page",
+      "contentType": "page-text",
+      "originalText": "SIG SERVICES\n\nSAUDI INVESTMENT GROUP (SIG) co-invests and provides business advices to medium sized enterprises, corporations a well as to partnerships, institutions, entrepreneurial individuals, autonomous wealth trusts and to governmental / semi-governmental organizations, by utilizing the globally accepted PPP methodologies\n\nSIG develops international projects –focused in the Emerging & Frontier markets – in the industries of:\n\nAviation & Aerospace;\nMaritime & Marine Services;\nDefense Systems;\nTourism, Hospitality & Entertainment\nReal Estate & Housing (affordable and social);\nFinancial Services & Special interest zones (formulation of legislation framework and compliance strategies);\nRenewable Energy, Energy Efficiency & Utility projects;\nHealthcare & Life Sciences;\nEducation;\nLogistics;\nMines & Minerals;\n\nCritical Infrastructure (including Ports, Airports, Roads/Toll-Roads, Grids, Water & Sewage, Railways; Telecoms);\n\nSAUDI INVESTMENT GROUP (SIG) follows a vertically integrated strategy,\nwhich allows it to co-invest, develop and manage alongside with investors, corporations and the public sector\nin landmark projects in the Emerging & Frontier markets.\n\nSIG’s team leverages its relationships to identify and source project development opportunities.\nIt evaluates project risks and implement risk mitigation strategies.\n\nSIG’s team deploys capital at IRR reflecting project risk and then it actively manage the overall project.\nSIG holds its participation in the projects for duration or realize value through exit.\n\nAt SAUDI INVESTMENT GROUP, acting responsibly toward our stakeholders, our communities and those in need\nis fundamental to our culture and our business.\n\nWe believe that investing in sustainable infrastructure and real estate projects is responsible on multiple levels; to the environment and, also, to our partners and communities.\n\nEnergy efficiency is critical for our natural environment and, also, reduces energy and lifecycle costs with projects and developments,\nsaving our users and tenants, government partners and operators money.\n\nWe are proud to develop and manage real estate and infrastructure projects that are offering\nsustainable, environmentally-friendly & technologically-advanced solutions.\n\nGOVERNMENT AFFAIRS\n\nSaudi Investment Group (SIG) understands and respects the complexities of federal, state and local governments. The process of differentiating between statute and regulation, making application and coordinating with a myriad of regulatory entities concurrently is often required when engaging in public work, public/private partnerships and/or in obtaining entitlements for all types of real estate, development or rehabilitation projects.\n\nSIG tailors its role to the benefit of the project or client.\nSIG is not a registered federal or state lobbyist. Referrals for such entities are available upon request.\n\nTEAM APPROACH\n\nSaudi Investment Group maintains a very low client-to-consultant ratio.Each of our clients is assured personal attention from one of several consultants, analysts and support staff.\n\nOur team structure provides each client with an investment professionals team, familiar with the account at all times. This results in a built-in back-up function, effective and efficient client service.\n\nBUSINESS PLAN\n\nSaudi Investment Group maintains a very low client-to-consultant ratio.Each of our clients is assured personal attention from one of several consultants, analysts and support staff.\n\nOur team structure provides each client with an investment professionals team, familiar with the account at all times. This results in a built-in back-up function, effective and efficient client service.\n\nPRESS BELOW PDF FILE\nContent Mistakes\n\nDEAL REVIEW APPLICATION\nClick Here – Deal Review",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Despite the label \"Where We Are\", the page holds SIG Services, Government Affairs, Team Approach and Business Plan content, not locations. Business Plan text duplicates Team Approach. Links two PDFs: Content-Mistakes.pdf and Click-Here-Deal-Review.pdf."
+    },
+    {
+      "id": "exec-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/executive-team/",
+      "page": "Executive Team",
+      "section": "Full page",
+      "contentType": "executive-team",
+      "originalText": "EXECUTIVE TEAM\nH.R.H. Prince Abdulaziz al Saud\n\nNon Executive Chairman\n\nTill Current H.R.H. Prince Abdulaziz Establishes Nationally & Internationally many Co, Organizations.\n\nKyriakos kyvelos (Hellas)\n\nFounder & Chief Executive Officer (CEO)\n\nKyriakos is a seasoned executive with a proven track record in founding and leading successful ventures across various sectors, including energy, transportation, and investment. Since founding Saudi Investment Group in 2014, he has served as the CEO, driving the company’s growth and strategic direction from Jeddah, KSA.\n\nCareer Highlights:\n\n2024: Appointed CEO of Finergy Petroleum (Dubai, UAE), an independent energy company focused on oil trading and the wholesale supply of petroleum products across Africa. Under his leadership, Finergy operates in over seven countries, establishing a robust presence in West and Southern Africa.\n\n2024: Founded and serves as CEO of Ferti World (Bristol, UK), a global fertilizer supply company. Ferti World brings together experienced fertilizer traders from leading production and commercial firms to optimize sourcing opportunities for high-quality nitrogen, phosphorus, potassium, and com- plex mineral fertilizers tailored for international markets.\n\n2023: Joined Alpha Centauri as a Director, specializing in introducing and distributing brands to new international markets. Responsibilities include managing logistics, distribution, licensing, regulatory approvals, marketing, PR, and establishing retail partnerships, as well as B2B and B2C e-commerce initiatives.\n\n2019: Served as Senior Advisor for Investments at BAB Holdings (Jeddah, KSA), providing strategic guidance on investment opportunities.\n\n2011: Became a Partner at FINEXTRA PARTNERS, which later merged with Chartered Associates Corp. Today, he advises on Maritime, Mines & Minerals, and Hospitality sectors, with a presence in Canada, the UK, Europe, and Asia.\n\n2011: Co-founded GreenAl Renewables Africa, focusing on the development and management of renewable energy and environmental projects in West Africa.\n\n2010: Co-founded a joint venture between the Republic of The Gambia State and Gallia Holdings for the national sea passenger transportation sector, leading to the establishment of Gambia Ferries Management Company (Banjul, Gambia), where he served as Managing Director until 2014.\n\n2008-2010: Served as COO of HBTC Group of Companies (Jeddah, KSA), overseeing the Naval Services and Real Estate divisions.\n\n2007-2008: Held the position of COO at Maritime Holdings (Bristol, UK), a firm specializing in sea passenger transportation and oil trading.\n\n2003: Founded and served as Managing Director of Marine International Services Group, with offices in Bristol, Hong Kong and Jeddah (KSA), providing specialized services in sea passenger transportation and oil trading. Kyriakos’ diverse experience and strategic leadership in various industries underscore his ability to drive growth and innovation in competitive markets.\n\nWan Hafikah Wan Chik\n\nChief Investment Officer (CIO)\n\nMs. Wan Hafikah Wan Chik’s professional experience and accomplishments span more than 15 years in the field of corporate development. A dynamic strategist, she specializes in investment & business development consultancy; particularly in corporate restructuring, corporate recovery, fund raising, and project management in both public and private sector of emerging and developed markets.\n\nShe has built reputable relationships with major investors in various ventures and corporations across the globe. Owing to her extensive acumen, she has been responsible for approving and overseeing the execution of multimillion-dollar budgets by the investors. She is noted for her sound judgement in identifying new business opportunities, as well as maintaining good relationships with the investors.\n\nShe also brings nearly a decade of experience in business re-engineering with various top international drilling companies across the globe. She has served on several Board of Directors of Oil & Gas companies in the Middle East and South East Asia.\n\nShe does G2G work with the Economic Zone World (EZW), which is a global developer and operator of economic zones, logistics and industrial parks and the holding company of Jebel Ali Free Zone, Dubai. She is the representative of EZW for Malaysia, Indonesia, and Thailand. Expanding her diverse portfolio further and farther, she is currently spearheading numerous ventures in the F&B sector of the KSA. She is the Executive Vice President for Skip The Q, a food delivery aggregator, and the Chief Investment Officer for the Saudi Investment Group. She also oversees the strategic development and execution of a number of high-end hospitality/F&B projects in the KSA market under BAB Holdings.\n\nMs. Wan Hafikah brings with her a wealth of investment and economical experience to BAB Holdings, particularly from IT, F&B, and the Petroleum sectors. An intrinsic leader and mentor, she directs every project with pragmatic passion, creating teams and leading them through complex and diverse challenges to deliver breakthrough results. She holds a First Class Honors Degree in Communication and Information Technology from Edith Cowan University (Australia).\n\nNICHOLAS KAIRIS\n\nLegal Counsel\n\nNicholas Kairis an active business and legal counsel to enterprises for almost twenty-one years, in Greece, Germany, Cyprus, the U.A.E. and the U.S. Member of the Athens Bar Association since 1998 and having established his own law firm in 2004 his fields of activity have been banking, financial and international trade law and respective transactions and derivatives, both OTC and within commodities’ exchanges, with a special focus in regard to compliance and regulatory for various financing structures, collateralization of commodities, corporate bonds and IPOs in various jurisdictions. He had many years of collaboration with the Moratis – Passas Law Firm, which was functioning as outsourced legal counsel to both Citibank N.Y. in Athens/ Greece as well as Laiki Bank in Athens. He was also able to also assist operations in the U.S. regarding issuance, underwriting and legal opinions on securities. Holds post graduate studies diploma from the Law Faculty of the University of Heidelberg in the fields of international arbitration and participated to seminars at the University of Strasburg in the fields of corporate law. Has taught specific legal contractual forms and maritime financing at the Hellenic Shipbrokers’ Association’s seminars. Speaks Greek, English, German and French\n\nJustin Bruch (USA), Senior Agricultural Advisor\n\nPresident & CEO – Global Farming Solutions Ltd\n\nJustin has a lifetime of experience working in agriculture and has spent time studying and evaluating agriculture operations in Panama, Brazil, Europe and Africa. His strong business background and experience with large corporations provide the foundation needed to be the CEO of Global Farming Solutions. His impressive leadership and people skills enable him to train and manage large self employed workforces and establish cross-cultural relationships in diverse and often remote environments with significant communication barriers.\n\nA native of Iowa, he grew up working for Bruchside Farms, Inc, as an original business partner, and is still actively involved with the family farming operation in northwest Iowa. Upon completing his BS in Agronomy in 2000 from Iowa State University, he spent a year in New Jersey doing inside sales and marketing for Alpharma Animal Health. He then relocated to Fresno California in 2001 and managed a multi-million dollar territory covering four states. In 2004, Justin took on responsibilities for managing CA and AZ for Novartis Animal Health. Responsibilities included budgeting, sales, marketing funds and management responsibilities for a key Novartis distribution chain.\n\nIn 2007, Justin completed his MBA from California State University-Fresno. He then moved to Ukraine to found GFS. His initial GFS project was to manage a farm for Morgan Stanley in southern Ukraine. He then expanded his management and consulting work to include operations in Iowa, USA, throughout Ukraine and multiple countries in Africa. He currently resides in Lviv, Ukraine.\n\nKim Johnson (UK), Chief Marine Services Officer\n\nCOO – Marine International Services Group Ltd\n\nKim Johnson after many years in the marine engineering field, from work shop apprentice to chief engineer and ship contractor he noted that little or no support was afforded to the vessel/fleet owner and accordingly created a hands on consultancy company in 2002 Marine Services International and dedicated solely to this purpose. A company that over the years has assisted owners and Governments around the world to improve their own marine services, enjoying both increased efficiency and profits.\n\nMarine Services International aim is to ensure that the vessel, or fleet are run in a streamline, professional and cost efficient manner, ultimately producing increased revenue and relieving the owner of the stresses involved in the day to day running of a marine orientated business.\n\nKim has the vast experience built up over many years in the following fields:\n\n• Vessel/fleet management – Vessel viability / feasibility and compatibility. The assessing of a vessel to calculate its ability to meet the demands required by the user, to asses the potential profitability of a vessel across a designated time span in accordance with its anticipated use. To make long term and ‘life span’ cost calculations, assessing vessels potential to adapt to changing needs and safety regulations.\n\n• Crew management – Crew structure, rotation and cost efficiency.\n\n• Technical support – 20+ years, spanning 3 decades in the Marine engineering field in Naval yards and at sea. To inspect/survey a vessel to ascertain its current condition and/or to place an accurate valuation upon said vessel. The understanding of a vessels mechanical and structural workings with the ability to advise and if required, affect repairs/improvements.\n\n• Vessel support and repair – The costing of vessel maintenance by outside contractors/naval yards. The costing of vessel supplies, spare parts and consumables.\n\n• Support network – A worldwide network of personnel and services that have been approved by the company, to assist owners to insure high standards of assistance, no matter where their vessel or fleet may be located.\n\nGeorgios Karakasis (Hellas)\n\nSenior Naval Architect & Marine Services Advisor\n\nGeorge holds a National Tecknological Foundation (A.T.E.I) department of Naval Architecture in Athens, Hellas and he graduation dissertatation title is ” Bulk Carrier Design & Construction”. George is certified from Lloyds RS in the following Marine & Maritme Sectors: I.S.M. – For Internal Auditors, ISO 9000, 2000 – For Internal Audittors, PORT STATE CONTROL, I.S.P.S., I.S.M. STCW 95 and for DAMAGE STABILITY. Also he is a member of the German V.D.I.\n\nIn 2009 and up to date George is the Tecknical Manager, DPA & CSO (Managed Paramaxes, Handymaxes, VLs for  Willing Marine International. (Hellenic – Hong Kong Shipping Co) at Pireus, Hellas. He is the head & maintain office technical operation. Managed & Physically involved in numerous of Ship Repairs and Major Modification projects (Handymaxes, Panamaxes, VLCCs & OBBOs ship types) within China region, whilst worked with and signed relevant contracts, special clauses and settled the final accounts.\n\nFrom 2007  to 2009 George worked at MARINE PLUS S.A. (Greek Shipping Co and Brokers) as General Manager for Piraeus & China Region. He  managed and contracted more than 180 various type of Repairs and Major Modification projects for Bulkers & Tankers ship types, 80% within China, Far East & Black Sea region, whilst drafted and supported most of the contracts and full quotations. From 2004 to 2007 he  was the Technical Manager DPA & CSO for A. G. Pappadakis Shipmanagement S.A. (Greek Shipping Co) at Glyfada, Hellas. Headed and maintained office daily technical operation worldwide (Europe, USA, Canada, Far East). Estimated, planed and handled numerous of repairs, technical surveys and audits. Dealt with company’s all ISM and ISPS matters and planning.\n\nFrom 1999 till 2004 George was the Tecknical MGR & DPA at Amalthia Marine Inc. (Greek Shipping Co). Headed and maintained office daily technical operation worldwide (Europe, USA, Far East, Brazil, Africa, India). Supervised and handled all company’s repairs, surveys and audits such as for P&I Clubs, Class, Flags, Prepurchase, etc. From 1991 till 1999 George worked for Avlis Shipyards S.A. at Evia Islans as the Business & Commercial Manager in the following departments: Repairs Supervising – Estimation, Major modifications – Safety & outfitting, and the Design department. From 1990 till 1991 George worked Salamis island for the Hellenic Navy in the following departments: Tecknical, Steel repairs, Quality control, Stability & Hull treatment. In 1989 he  worked at Silver Carriers S.A. (Greek Shipping Co) a K.P. Naval Architecture office at Piraeus, Hellas for the Technical & Design Department.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate-personnel",
+      "requiresClientConfirmation": true,
+      "notes": "Personal data of named individuals. Wan Hafikah Wan Chik (CIO) is described as EZW representative for Malaysia, Indonesia and Thailand; this is the only Malaysia reference found. Confirm which executives, titles and photos may appear on the Malaysian site."
+    },
+    {
+      "id": "contact-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/contact-us/",
+      "page": "Contact Us",
+      "section": "Full page",
+      "contentType": "contact-information",
+      "originalText": "CONTACT US\n\nYour Name (required)\n\n\nYour Email (required)\n\n\nSubject\n\n\nYour Message\n\n\nGET IN TOUCH\n\nAlmurjan Tower\nPrince Sultan Street\nP.O.Box\nJeddah 21352\nKingdom of Saudi Arabia\nEmail : info@sig.world",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate-saudi",
+      "requiresClientConfirmation": true,
+      "notes": "Contact Form 7 form with reCAPTCHA v2: name*, email*, subject, message."
+    },
+    {
+      "id": "careers-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/careers/",
+      "page": "Careers",
+      "section": "Full page",
+      "contentType": "page-text",
+      "originalText": "CAREERS\n\nWe take great care in selecting the very best people to work in the firm. As a good investment, you are likely to be motivated, enthusiastic and have a desire to progress your career with us over the long term through hard work and dedication. Relevant qualifications, an entrepreneurial spirit and clear evidence of a keen interest in the markets in which SIG operates will all help.\n\nIn return, you will benefit from working for a group that supports continued learning and development and rewards individual contribution both financially and with excellent longer-term career opportunities.\n\nWe recruit Business Development Executives and Business Development Managers, research practitioners and analysts as well as operational personnel in Finance, Compliance & Risk, IT, Marketing and HR. We are an equal opportunities employer.\n\nIf you feel you can contribute to our success by being able to CAREERS\n\nIf you feel you can contribute to our success by being able to fulfill one of the available roles, please follow the appropriate link. However, if you feel you have the relevant skills for a different department within our business, please email info@saudiinvestmentgroup.com with your CV and covering letter. one of the available roles, please follow the appropriate link. However, if you feel you have the relevant skills for a different department within our business, please email info@saudiinvestmentgroup.com with your CV and covering letter.\n\nSEND US YOUR RESUME\n\nAccepted file types: pdf, doc, docx.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Paragraph is duplicated/garbled on source. Uses a different email (info@saudiinvestmentgroup.com) from the footer (info@sig.world). Has CV upload form (pdf/doc/docx)."
+    },
+    {
+      "id": "leadership-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/leadership-team/",
+      "page": "Leadership Team",
+      "section": "Full page",
+      "contentType": "page-text",
+      "originalText": "LEADERSHIP TEAM\n\nWe believe that culture drives innovation, destiny and success. For this reason, we take great care in selecting the very best people to work in the firm. We look for people with a hunger to succeed and a passion to serve; people committed to excellence, who are eager to build our business and their careers with us over the long term.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "disclaimer-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/disclaimer/",
+      "page": "Disclaimer",
+      "section": "Full page",
+      "contentType": "legal",
+      "originalText": "DISCLAIMER\nInformation for website users\n\nThis website is provided by SIG and is for information purposes only. No guarantee, representation, undertaking or warranty, express or implied, is given by SIG or its respective directors, officers, partners, shareholders, members and/or service providers as to the accuracy or completeness of the information or opinions contained on this website and no liability is accepted by such persons for the accuracy or completeness of any such information or opinions.\n\nThis website does not constitute or form any part of a prospectus, offer, invitation or solicitation for the sale of shares and/or bonds and/or debt securities in SIG or any of its subsidiaries and/or affiliates, nor should it be construed to constitute any investment, legal or tax advice. It should not be used or considered for the purpose of any offer to sell or solicitation to buy shares and/or bonds and/or debt securities in SIG or any of its subsidiaries and/or affiliates in any jurisdiction or in any circumstances in which such offer or solicitation is unlawful or not authorized. This website is not aimed at persons who are residents of any country in which such an offer or solicitation is not authorized or to any person to whom it is unlawful to make any offer to sell or solicitation to buy shares and/or bonds and/or debt securities in SIG or any of its subsidiaries and/or affiliates.\n\nNo investment, legal or tax advice\n\nNothing contained in this website constitutes investment, legal, tax or other advice, nor is it to be relied upon when making investment decisions. The information on this website is available for information purposes only. You should obtain relevant and specific professional and legal advice before making any investment decisions.\n\nLiability for use of this website\n\nAccess to this website is permitted on a temporary basis and SIG reserves the right to withdraw or amend the service it provides on this website without notice. The materials and information displayed on this website are provided without any guarantees, conditions or warranties as to accuracy or completeness and are not intended to amount to advice on which reliance should be placed. SIG or its respective directors, officers, partners, shareholders, members and/or service providers disclaim all liability and responsibility arising from any reliance placed on such materials and information contained on this website, or by anyone informed of any of this website’s contents.\n\nThe internet is not a completely reliable transmission medium and none of SIG or its respective directors, officers, partners, shareholders, members and/or service providers accept any liability for any data transmission errors such as data loss or damage or alteration of any kind or for the security or confidentiality of information transmitted across the internet to or from SIG or its respective directors, officers, partners, shareholders, members and/or service providers. Any such transmission of information is entirely at the website user’s own risk.\n\nIntellectual property rights\n\nSIG is the owner and/or the licensee and/or has approval for the use of all intellectual property rights in this website, and in the materials published on it. Those works are protected by laws and treaties around the world. All such rights are reserved. Information found on this website may not be reproduced, distributed, stored in a data retrieval system, linked to modified or transmitted in any form or by any means (electronic, mechanical, photocopying, recording, or otherwise) without the prior written consent of SIG. Nothing on this website can be construed as granting any licence or right in relation to any of SIG’s trademarks or those of a third party.\n\nLaw and variation\n\nThe terms and use of this website are governed by and shall be construed in accordance with the laws of Bermuda. The courts of Bermuda will have jurisdiction over any dispute arising from, or related to this website and by using this website each user agrees that the courts of Bermuda are the most appropriate and convenient courts to settle disputes. Accordingly, each user agrees not to argue to the contrary or object to proceedings in such courts on the grounds of venue or that the proceedings have been brought in an inconvenient forum. SIG retains the right to bring, in its sole discretion, proceedings against any user for any breach of these terms in the user’s country of residence or any other relevant country.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Legal text; requires review by Malaysian counsel before reuse."
+    },
+    {
+      "id": "privacy-full",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/privacy-policy/",
+      "page": "Privacy Policy",
+      "section": "Full page",
+      "contentType": "legal",
+      "originalText": "PRIVACY POLICY\nOverview\n\nSIG online privacy statement applies to personal information that is collected from you via this website. This policy does not apply to any of the links contained within this website, and we recommend that you review those sites separately.\n\nSIG is committed to protecting your privacy. We only use information that we collect about you to improve the quality of our service or to provide you with any relevant information.\n\nThe types of information that we collect include:\n\nName\nCompany\nE-mail address\nContact telephone number\n\nThis website may also collect information on how you use the service, and pages you visit. We use this information in order to improve the quality of our service. We also use the information we collect to inform you about changes to our services and occasionally send to you other information that we think may be of interest.\n\nDisclosure of information:\n\nSIG does not disclose your personal information to third parties, except as described in this Online Privacy Policy. Third party disclosures may include sharing such information with non-affiliated companies that perform support services to facilitate your transactions with SIG, including those that provide professional, legal, or accounting advice to SIG. Non-affiliated companies that assist SIG in providing services to you are required to maintain the confidentiality of such information to the extent they receive it, and to use your personal information only in the course of providing such services and only for the purposes that SIG dictates. Personal information is only provided to a recipient if that party is subject to laws and regulations which ensure an adequate level of protection.\n\nFinally, under limited circumstances, your personal information may be disclosed to third parties as permitted by, or to comply with, applicable laws and regulations, for instance, when responding to proceedings of a court of law or similar legal process, to protect against fraud, and to otherwise cooperate with law enforcement or regulatory authorities.\n\nUse of Data for Marketing:\n\nWe will only use information provided by you to send you electronic newsletters or any other information that we consider is relevant. You may advise us directly if you do not wish to receive such information. We may use cookies or other technology to obtain information about website usage. This assists us for purposes of administering or compiling demographic information, and of monitoring usage and performance of this website.\n\nWe do not sell your personal information and do not pass it on to a third party other than specifically noted in this policy, which is strictly monitored.\n\nIf you have any questions regarding this Online Privacy Policy or how we use the personal information we have about you, please do not hesitate to contact us.",
+      "verificationStatus": "verified-on-source",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Must be rewritten for Malaysia PDPA 2010 compliance; do not reuse verbatim without legal review."
+    },
+    {
+      "id": "investment-strategy-page",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/investment-strategy/",
+      "page": "Investment Strategy",
+      "section": "—",
+      "contentType": "missing-page",
+      "originalText": null,
+      "verificationStatus": "unavailable-404",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "sig-services-page",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": "https://www.saudi-investment-group.com/sig-services/",
+      "page": "SIG Services",
+      "section": "—",
+      "contentType": "missing-page",
+      "originalText": null,
+      "verificationStatus": "unavailable-404",
+      "implementationPhase": "phase-2-additional-pages",
+      "scope": "original-corporate",
+      "requiresClientConfirmation": true,
+      "notes": "Equivalent content exists on /where-we-are/ under \"SIG SERVICES\"."
+    },
+    {
+      "id": "unavailable-1",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Mission statement",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-2",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Vision statement",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-3",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Malaysian legal entity name and SSM registration number",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-4",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Malaysian office address",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-5",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Malaysian phone number",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-6",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Malaysian email",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-7",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Malaysian regulatory status/licences",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-8",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Malaysian executives or country management",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    },
+    {
+      "id": "unavailable-9",
+      "extractedAt": "2026-12-08",
+      "sourceUrl": null,
+      "page": null,
+      "section": null,
+      "contentType": "unavailable",
+      "originalText": null,
+      "label": "Social media profiles",
+      "verificationStatus": "not-found-on-source",
+      "implementationPhase": "phase-1-homepage",
+      "scope": "malaysia-operations",
+      "requiresClientConfirmation": true
+    }
+  ]
+}

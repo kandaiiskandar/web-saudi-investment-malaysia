@@ -10,8 +10,10 @@ import { existsSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { checkDocument, checkTemplate } from './lib/html-checks.mjs'
+import { fileURLToPath } from 'node:url'
+import { dirname } from 'node:path'
 
-const root = resolve(import.meta.dirname, '..')
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ssrDir = join(root, 'dist-ssr')
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
 

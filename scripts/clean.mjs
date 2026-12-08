@@ -3,8 +3,10 @@
 // Usage: node scripts/clean.mjs dist dist-ssr
 import { rm } from 'node:fs/promises'
 import { resolve, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { dirname } from 'node:path'
 
-const root = resolve(import.meta.dirname, '..')
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 for (const dir of process.argv.slice(2)) {
   const target = resolve(root, dir)
   if (relative(root, target).startsWith('..') || target === root) {

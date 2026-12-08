@@ -61,7 +61,9 @@ expect('A15 real manifest covers every required category', CATEGORIES.every((c) 
 const media = server.getReleaseManifest().filter((i) => i.category === 'media-rights')
 const mediaBlocked = media.filter((i) => real.problems.some((p) => p.id === i.id))
 expect('A16 every image slot + social image has a rights record in the manifest', media.length === 8, `${media.length} media items`)
-expect('A17 unverified image rights still block the release (none approved)', mediaBlocked.length === media.length, `${mediaBlocked.length}/${media.length} blocked`)
+// After the owner's approval (2026-12-09) every media item must either block or carry full evidence.
+const fullyEvidenced = (i) => i.approval?.status === 'approved' && i.approval.approvedBy && /^\d{4}-\d{2}-\d{2}$/.test(i.approval.approvedOn ?? '') && i.approval.evidence
+expect('A17 each image is either blocking or approved with approver, date and evidence', media.every((i) => mediaBlocked.includes(i) || fullyEvidenced(i)), `${mediaBlocked.length}/${media.length} blocked`)
 expect(
   'A18 a media item marked approved without evidence is still rejected',
   !v(mutate((f) => { f[9].approval = { status: 'approved', matrixId: 'C-27', approvedBy: 'Owner', approvedOn: '2026-12-09' } })).ok,

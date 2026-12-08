@@ -1,6 +1,6 @@
 # Remaining Production Release Blockers
 
-**Date:** 2026-12-09 (updated Phase 3.1) · **Production build status:** **blocked (expected)**. `npm run build` stops with "28 governed item(s) are not approved" and removes `dist/`.
+**Date:** 2026-12-09 (updated Phase 3.1) · **Production build status:** **blocked (expected)**. `npm run build` stops with "20 governed item(s) are not approved" (was 28 until the owner approved the 8 image-rights items on 2026-12-09) and removes `dist/`.
 
 Nothing below has been marked approved. Each item clears only when the client, or counsel where noted, confirms it in writing and the typed record is updated with approver, date and evidence. The matrix IDs refer to `docs/planning/CONTENT_APPROVAL_MATRIX.md`.
 
@@ -28,10 +28,10 @@ Nothing below has been marked approved. Each item clears only when the client, o
 |---|---------|-----|-------|
 | 14 | **Logo master file** (SVG/AI/EPS or PNG ≥ 1400 px) plus written usage confirmation | C-19 | Not in the repository. The 350 × 90 reference PNG is used locally only |
 | 15 | Favicon (emblem crop) | C-20 | Phase 3.1: emblem crop from the reference logo in use (32/48 px PNG); needs approval and ideally the master |
-| 16 | **Usage rights for the hero image** (source 01) | C-27 | Phase 3.1: owner-supplied image integrated. Origin unverified (downloaded via ChatGPT, `images.openai.com`); creator/licence/AI status needed in writing |
-| 17 | Usage rights for the three card images (02–04) | C-28 | Integrated, rights unverified. 02 shows a real Riyadh landmark (client decision, OQ 19) |
-| 18 | Usage rights for the three banner images (05–07) | C-29 | Integrated, rights unverified. 05 is low resolution (900 px), soft on desktop; replacement recommended |
-| 19 | Social image (draft composition: 08 background + reference logo + draft name/tagline/domain) | C-30 | `og-image.jpg` 1200 × 630, 219 KB. Blocked by 08 rights, C-19, C-01, C-22. Social previews Not Tested (needs a public URL) |
+| 16 | ~~Hero image rights~~ | C-27 | **Cleared 2026-12-09**: approved by the owner in writing (project chat) |
+| 17 | ~~Card image rights~~ | C-28 | **Cleared 2026-12-09** (owner). 02 still shows a Riyadh landmark: content choice, not a blocker |
+| 18 | ~~Banner image rights~~ | C-29 | **Cleared 2026-12-09** (owner). 05 remains low resolution (quality, not a blocker) |
+| 19 | Social image | C-30 | Image rights **cleared 2026-12-09** (owner). The name, tagline and logo inside it still depend on C-01, C-22, C-19 |
 
 ## 3. Owner / hosting decisions
 

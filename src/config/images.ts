@@ -92,13 +92,21 @@ const photoVariant = (
  * saved from images.openai.com via chatgpt.com; the creator and licence are NOT known.
  * Authorised for local integration and review only — see docs/assets/IMAGE_AUDIT.md.
  */
+/** Image-rights approval given in writing by the project owner (project chat, 2026-12-09 MYT). */
+const OWNER_IMAGE_APPROVAL = {
+  status: 'approved',
+  approvedBy: 'iskandar (project owner)',
+  approvedOn: '2026-12-09',
+  evidence: 'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B: "approve all the images" (2026-12-08T17:49:09Z)',
+} as const
+
 const suppliedRights = (matrixId: string, sourceFile: string): ImageRights => ({
   approval: {
-    status: 'pending',
+    ...OWNER_IMAGE_APPROVAL,
     matrixId,
     note:
-      'Owner-supplied image, authorised for local review only. Origin unverified (downloaded via ChatGPT, images.openai.com); ' +
-      'creator, licence and any AI-generation status must be confirmed in writing before release.',
+      'Approved by the project owner. Origin as recorded: downloaded via ChatGPT (images.openai.com); no creator or licence document is on file. ' +
+      'The owner accepts responsibility for the right to use it — see docs/implementation/ASSET_STATUS.md.',
   },
   source: `Project owner, supplied 2026-12-09 as ${sourceFile} (download metadata: images.openai.com via chatgpt.com)`,
   licence: null,
@@ -210,9 +218,9 @@ export const socialImage = {
   type: 'image/jpeg',
   rights: {
     approval: {
-      status: 'pending',
+      ...OWNER_IMAGE_APPROVAL,
       matrixId: 'C-30',
-      note: 'Draft composition. Blocked by the background image rights (source 08), logo master/usage (C-19), display name (C-01) and tagline (C-22).',
+      note: 'Image rights approved by the owner. The text and logo inside the image still depend on C-01, C-19 and C-22, which are separate release items (not approved).',
     },
     source: 'Composed in-project: owner-supplied 08.jpeg background (images.openai.com via chatgpt.com, unverified) + reference logo + draft text',
     licence: null,

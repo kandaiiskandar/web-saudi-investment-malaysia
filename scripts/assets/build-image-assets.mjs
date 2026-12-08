@@ -19,8 +19,10 @@ import { mkdirSync, mkdtempSync, existsSync, statSync, writeFileSync, copyFileSy
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
+import { dirname } from 'node:path'
 
-const root = resolve(import.meta.dirname, '..', '..')
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')))
 if (!args.src) {
   console.error('usage: node scripts/assets/build-image-assets.mjs --src=<folder with 01…08 source images> [--tmp=<dir>]')

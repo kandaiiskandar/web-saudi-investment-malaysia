@@ -15,8 +15,10 @@ import { existsSync, statSync } from 'node:fs'
 import { resolve, join, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { checkDocument, checkTemplate } from './lib/html-checks.mjs'
+import { fileURLToPath } from 'node:url'
+import { dirname } from 'node:path'
 
-const root = resolve(import.meta.dirname, '..')
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')))
 const mode = args.mode
 if (mode !== 'production' && mode !== 'draft') {

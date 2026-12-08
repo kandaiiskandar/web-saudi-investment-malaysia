@@ -1,81 +1,117 @@
 # web-saudi-investment-malaysia
 
-A simple, static "Hello, World!" landing page built with **React**, **Vite** and **TypeScript**.
-Its purpose is to test deploying a website from GitHub to **Hostinger Single Web Hosting**.
+Corporate homepage for **saudiinvestmentgroupmalaysia.com**, built with React 19, Vite 6, TypeScript (strict) and plain CSS. The page is **prerendered at build time** into static HTML, and React then hydrates it for the few interactive parts (the mobile menu). Production is a folder of static files; there is no server, database or third-party request.
 
-There is no backend, database, authentication or external API. The build output is plain HTML, CSS and JavaScript.
+> **Status (2026-12-09):** Phase 3 is implemented locally on `feature/corporate-homepage` and not committed. The production build is **intentionally blocked** until the client approves the corporate content, logo and images. See `docs/implementation/REMAINING_BLOCKERS.md`.
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 18 or newer (22.23.5 recommended, pinned in `.tool-versions` for asdf/mise and `.nvmrc` for nvm). Check with `node -v`.
+Node.js 18 or newer (22.23.5 is pinned in `.nvmrc` and `.tool-versions`). Run `npm install` once. No other tools are needed to build.
 
-Pinned versions: React 19.2.0, Vite 6.4.6, @vitejs/plugin-react 4.7.0, TypeScript 5.9.3.
+## Commands
 
-If an install failed earlier, delete `node_modules` and `package-lock.json` first, then run `npm install` again.
+| Command | What it does | Output |
+|---------|--------------|--------|
+| `npm run dev` | Development server with hot reload at http://localhost:5173. Renders in the browser (no prerender) and always uses `noindex` | — |
+| `npm run build:local` | **Draft review build.** Type-checks, builds, prerenders and validates, but lets unapproved content through. Marked as a draft: `noindex, nofollow`, a visible "Local draft build" banner, `robots.txt` = `Disallow: /`, and a `DRAFT-BUILD-NOT-FOR-DEPLOYMENT.txt` file | `dist-draft/` (git-ignored) |
+| `npm run preview:local` | Serves `dist-draft/` at http://localhost:4173. **All draft indicators (inline Draft markers and the draft banner) are hidden by default** at the owner's request (2026-12-09); add `?review=draft` (http://localhost:4173/?review=draft) to show them. Hidden is not approved: `noindex`, `robots.txt` `Disallow: /`, every approval status and the release gate are unchanged, and the production checks reject this mode. Without JavaScript the markers still show | — |
+| `npm run build` | **Release build.** Same pipeline, but fails if any governed item is not approved or the rendered HTML fails a check. On failure it deletes `dist/` | `dist/` |
+| `npm run preview` | Serves a successful `dist/` | — |
+| `npm run test:gate` | Release-gate tests with synthetic fixtures (53 checks). Never changes real approval statuses | — |
 
-## Local development
+**Never upload or deploy `dist-draft/`.** Today `npm run build` ends with `prerender: FAILED (production) … release gate: 28 governed item(s) are not approved`. That is the expected result until approvals arrive.
 
-```bash
-npm install
-npm run dev
+## How prerendering works
+
 ```
-
-Then open the URL shown in the terminal (usually http://localhost:5173).
-
-## Production build
-
-```bash
 npm run build
+  prebuild   node scripts/clean.mjs dist dist-ssr          remove any previous output first
+  tsc -b                                                     type-check
+  vite build                                  → dist/        client JS/CSS + index.html template + public/
+  vite build --ssr src/entry-server.tsx       → dist-ssr/    Node bundle (temporary)
+  node scripts/prerender.mjs --mode=production
+      1. validate approvals from the typed config (src/release/)      ← primary release gate
+      2. render <App/> with react-dom/static prerender
+      3. inject <head> (from src/head/renderHead.ts) and the HTML into dist/index.html
+      4. write robots.txt and sitemap.xml
+      5. check the final HTML (one H1, heading order, metadata, JSON-LD, links, assets, no drafts)
+      6. delete dist-ssr/          any failure → delete dist/ and exit 1
 ```
 
-This type-checks the code and writes the production files to the `dist/` folder.
-To preview the production build locally:
-
-```bash
-npm run preview
-```
+- `index.html` contains only two placeholders: `<!--app-head-->` and `<!--app-html-->`. **All metadata** (title, description, canonical, Open Graph, X Card, JSON-LD) is generated from `src/config/site.ts`, `src/config/seo.ts` and `src/config/images.ts`. Edit those files, not `index.html`.
+- `src/main.tsx` hydrates the prerendered HTML (`hydrateRoot`) and falls back to `createRoot` in dev.
+- Render output must be a pure function of config and data: no `window`, `Date` or random values during render. Browser-only code goes in `useEffect`. The copyright year is the build year (`__BUILD_YEAR__`, overridable with `BUILD_YEAR=2027 npm run build`). After hydration it moves to the current year through normal React state.
+- The page works without JavaScript. An inline `<head>` script adds the `js` class to `<html>`; without it, CSS shows the full navigation list instead of the menu button.
 
 ## Project structure
 
 ```
-public/          Static files copied as-is into dist/ (favicon, .htaccess)
-src/App.tsx      The landing page (navbar, hero, footer)
-src/index.css    Styles
-src/main.tsx     React entry point
-index.html       HTML template
-vite.config.ts   Vite config (uses a relative base path)
+index.html                    template with <!--app-head--> / <!--app-html--> placeholders
+vite.config.ts                base '/', build-year define, dev-only head injection
+scripts/
+  assets/build-image-assets.mjs  one-off image pipeline (crops, AVIF/WebP/JPEG, favicon, social image); not part of the build
+  clean.mjs                   removes previous output before a build
+  prerender.mjs               render, inject, validate, release gate, cleanup
+  lib/html-checks.mjs         rendered-HTML checks (secondary safeguard)
+  test-release-gate.mjs       synthetic fixture tests (npm run test:gate)
+src/
+  main.tsx / entry-server.tsx client hydration / build-time render API
+  App.tsx                     homepage composition (fixed section order)
+  config/                     site.ts, navigation.ts, seo.ts, images.ts, types.ts
+  data/                       company.ts (About, Strategy), investmentSectors.ts, contact.ts
+  release/                    manifest.ts (governed items), validateApprovals.ts
+  head/                       renderHead.ts, structuredData.ts, escape.ts
+  components/layout/          SkipLink, Header (disclosure nav), Footer
+  components/home/            Hero, Introduction, FeatureCards, MediaBand, AboutUs, InvestmentStrategy, InvestmentSectors
+  components/common/          NavItem, ResponsiveImage, SectorIcon, DraftMarker
+  styles/                     tokens.css, global.css, components.css
+public/                       .htaccess (unchanged), favicons/, fonts/, images/{branding,hero,cards,banners,social}/
+docs/                         discovery/, planning/, implementation/, qa/
 ```
 
-## Deploying to Hostinger Single Web Hosting
+## Content approval
 
-Hostinger Single Web Hosting serves static files with Apache, so you only upload the **contents** of `dist/` (not the folder itself, and not the source code).
+Every corporate fact, claim, contact detail, metadata value, logo and image is stored as `{ value, approval, source }`:
 
-1. Run `npm run build`.
-2. Log in to Hostinger hPanel and open **Files → File Manager** for your website (or connect with FTP).
-3. Open the `public_html` folder and delete the default `default.php` / `index.php` placeholder, if present.
-4. Upload everything **inside** `dist/` into `public_html`, so it looks like this:
+```ts
+approval: { status: 'approved' | 'draft' | 'pending' | 'unknown', matrixId: 'C-05', approvedBy?, approvedOn?, evidence? }
+```
 
-   ```
-   public_html/
-   ├── .htaccess
-   ├── favicon.svg
-   ├── index.html
-   └── assets/
-       ├── index-xxxx.css
-       └── index-xxxx.js
-   ```
+To approve an item after the client (and counsel, where required) has confirmed it in writing:
 
-5. Visit your domain. You should see "Hello, World!".
+1. Update the wording or value if it changed.
+2. Set `status: 'approved'` **and** fill `approvedBy`, `approvedOn: 'YYYY-MM-DD'` and `evidence` (email or message reference). An "approved" status without all three still fails the gate.
+3. Record it in `docs/planning/CONTENT_APPROVAL_MATRIX.md §8`.
 
-Notes:
+`src/release/manifest.ts` lists everything the gate checks (28 items in 10 categories). A missing status is never treated as approved. Do not set statuses to `approved` just to make the build pass.
 
-- `.htaccess` is a hidden file. On macOS press `Cmd + Shift + .` in Finder to show it, and make sure your FTP client shows hidden files. The site still works without it; it only adds caching, compression and disables directory listing.
-- The Vite `base` is set to `./`, so the site also works when uploaded to a subfolder (for example `public_html/test/`).
-- Re-run `npm run build` and re-upload `dist/` after every change. Delete the old files in `assets/` first, because file names change with each build.
+While an item is unapproved, the page shows a visible **Draft** marker with its matrix ID. In production mode, unapproved draft-only fields are also left out of the JSON-LD.
 
-### Deploying from GitHub (optional)
+## Replacing images
 
-Hostinger's **Git** feature (hPanel → Advanced → Git) clones a repository into `public_html` but does **not** run `npm run build`. To deploy from GitHub you can either:
+Since Phase 3.1 the page uses the eight images the owner supplied (`docs/assets/`). Their usage rights are unverified, so every slot is still `pending` and blocks the release. Images are produced by `node scripts/assets/build-image-assets.mjs --src=<folder>` (needs FFmpeg, cwebp, macOS `sips` and Chrome; nothing is added to `package.json`). To replace one, re-run the script with a **new filename**, update the slot's `photoVariant(...)` call in `src/config/images.ts`, record the licence in `docs/implementation/ASSET_STATUS.md`, and only then approve the slot's `rights.approval`. `ResponsiveImage` already renders `<picture>` with AVIF → WebP → fallback, `srcset`/`sizes`, an art-directed mobile hero, and lazy loading for everything below the fold. The logo in use is an unmodified reference copy (350 × 90 PNG). Replace it with the supplied master once it arrives, without editing or recolouring it.
 
-- upload the built `dist/` contents manually as described above, or
-- use a GitHub Action that builds the site and uploads `dist/` to Hostinger over FTP, or pushes `dist/` to a separate branch that Hostinger pulls from.
+## Adding a future page
+
+See `docs/planning/FUTURE_PAGE_ARCHITECTURE.md`. In short: add the page component and an entry to `routes` in `src/entry-server.tsx`, make `render(path)` and `renderHead(mode, route)` route-aware, have `prerender.mjs` write `dist/<route>/index.html` per route, then switch the navigation entry in `src/config/navigation.ts` from `planned` to `live`. Planned entries render as non-focusable "coming soon" text. The validator rejects any live link whose target file is missing, so a page cannot be linked before it exists.
+
+## Deployment safety
+
+- Work happens on `feature/corporate-homepage`. Do **not** push, merge into `main`, open a PR or deploy without the project owner's explicit written approval.
+- **How Hostinger builds is unverified.** Hostinger's Git feature may simply copy the repository rather than run `npm run build`. Confirm the deploy branch, build command and Node version in hPanel before any release.
+- Only a successful `npm run build` produces a deployable `dist/`. If the gate fails, there is no `dist/` to upload.
+- `public/.htaccess` is the original working file. The proposed redirect, caching, security-header, CSP and 404 changes are in `docs/implementation/hosting/` for release review. They are not applied and not tested on Hostinger.
+- The current `.htaccess` caches images and fonts for a year, so always give replaced public files a new versioned name.
+
+## Documentation
+
+- `docs/implementation/PHASE_3_1_REPORT.md`: Phase 3.1 visual refinement and image integration
+- `docs/assets/`: image audit, optimization report, asset inventory
+- `docs/implementation/PHASE_3_REPORT.md`: implementation report
+- `docs/implementation/IMPLEMENTATION_DECISIONS.md`: decisions and deviations from Phase 2
+- `docs/implementation/ASSET_STATUS.md`: logo, images, media rights register
+- `docs/implementation/REMAINING_BLOCKERS.md`: what must be approved before release
+- `docs/qa/TEST_REPORT.md`, `docs/qa/ACCEPTANCE_RESULTS.md`: verification results
+- `docs/qa/screenshots/`: local screenshots (git-ignored)
+
+Third-party notices: Open Sans (SIL OFL 1.1, `public/fonts/OFL.txt`) and Lucide icon paths (ISC, `docs/implementation/THIRD_PARTY_NOTICES.md`).

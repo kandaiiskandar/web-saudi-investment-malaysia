@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-09 (Phase 3.1) · **Branch:** `feature/corporate-homepage` (uncommitted) · **Source of truth:** `src/config/images.ts`
 
-**Update 2026-12-09 — image rights approved by the owner.** The project owner (iskandar) approved all eight images and the social image in writing (project chat: "approve all the images", message `cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B`). C-27, C-28, C-29 and C-30 are now `approved` in `src/config/images.ts` with that evidence. No separate licence document or creator is on file; the owner's approval is the recorded basis. The logo (C-19) and favicon (C-20) are **not** included and stay pending.
+**Update 2026-12-09 — image rights approved by the owner.** The project owner (iskandar) approved all eight images and the social image in writing (project chat: "approve all the images", message `cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B`). C-27, C-28, C-29 and C-30 are now `approved` in `src/config/images.ts` with that evidence. No separate licence document or creator is on file; the owner's approval is the recorded basis. The logo (C-19) and favicon (C-20) were not included in that approval; they were approved later the same day with all remaining items ("approve all").
 
 History: Phase 3.1 replaced every placeholder with images the project owner supplied, but their usage rights are **unverified**: download metadata shows all eight came from `images.openai.com` via `chatgpt.com`, and no creator or licence is recorded (details in `docs/assets/IMAGE_AUDIT.md`). Every slot therefore stays `pending`, and `npm run build` refuses a production build until each has an approved rights record (approver, date, evidence).
 
@@ -19,7 +19,7 @@ Nothing is hotlinked: every file is served from the site's own origin.
 | Format / size | PNG, RGBA, 350 × 90 px, 13,984 bytes |
 | Display | Phase 3.1: 56 px tall on desktop, 42 px on mobile (+17 %), width `auto` (ratio 3.889 preserved; measured 218 × 56 and 163 × 42 at all eight test widths) |
 | Quality note | At 56 px on a 2× display the browser needs ≈ 436 px of source width; the 350 px file is upscaled ≈ 1.25× there and slightly soft. A vector or ≥ 1400 px master fixes this. The logo was not redrawn, recoloured or regenerated |
-| Status | **Pending — C-19** (master file + written usage confirmation for the Malaysian domain) |
+| Status | **Approved 2026-12-09 — C-19** by the owner (project chat "approve all", message `cmsg_012NsDaF7nBePnrArMAqLDBmJnGMdboMCDcQuMeTt2U5W1`), using this reference file as it stands. A vector or ≥ 1400 px master is still recommended |
 
 ## 2. Image slots
 
@@ -34,7 +34,7 @@ Nothing is hotlinked: every file is served from the site's own origin.
 | Band 2 — growth | C-29 | 06 | `/images/banners/banner-corporate-growth-{640,1280,1536}…` | lazy | `""` | Approved by owner 2026-12-09 |
 | Band 3 — sustainability | C-29 | 07 | `/images/banners/banner-sustainable-future-{640,1280,1920}…` | lazy | `""` | Approved by owner 2026-12-09 |
 | Social sharing (OG / X) | C-30 | 08 + logo | `/images/social/og-image.jpg` (1200 × 630, 219.2 KB) | — | draft M-03 | Image rights approved by owner 2026-12-09; embedded logo/name/tagline still depend on C-19, C-01, C-22 |
-| Favicon | C-20 | logo emblem | `/favicons/favicon-emblem-32.png`, `-48.png` | — | — | Emblem crop — pending |
+| Favicon | C-20 | logo emblem | `/favicons/favicon-emblem-32.png`, `-48.png` | — | — | Emblem crop — approved by owner 2026-12-09 |
 
 Full per-file inventory: `docs/assets/ASSET_INVENTORY.md`. Phase 3 placeholders were moved to `docs/assets/superseded-placeholders/` (not deleted).
 
@@ -62,6 +62,6 @@ Full per-file inventory: `docs/assets/ASSET_INVENTORY.md`. Phase 3 placeholders 
 | `images/banners/banner-corporate-growth-*` | Owner-supplied `06.jpeg`; same origin | Owner approval (no licence document) | Project chat `cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B` | Project owner | Approved 2026-12-09 by iskandar | Claude (Phase 3.1) | 2026-12-09 |
 | `images/banners/banner-sustainable-future-*` | Owner-supplied `07.jpeg`; same origin; stock-like | Owner approval (no licence document) | Project chat `cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B` | Project owner | Approved 2026-12-09 by iskandar | Claude (Phase 3.1) | 2026-12-09 |
 | `images/social/og-image.jpg` | Composed in-project from owner-supplied `08.jpeg` (same origin, stock-vector-like) + reference logo + draft text | Owner approval for the image; logo inside still pending C-19 | Project chat `cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B` | Project owner | Approved 2026-12-09 by iskandar | Claude (Phase 3.1) | 2026-12-09 |
-| `favicons/favicon-emblem-{32,48}.png` | Crop of the reference logo emblem | Inherits logo status (none) | — | — | Pending C-20 | Claude (Phase 3.1) | 2026-12-09 |
+| `favicons/favicon-emblem-{32,48}.png` | Crop of the reference logo emblem | Owner approval | project chat "approve all", message `cmsg_012NsDaF7nBePnrArMAqLDBmJnGMdboMCDcQuMeTt2U5W1` | Project owner | Approved 2026-12-09 (C-20) | Claude (Phase 3.1) | 2026-12-09 |
 | `fonts/open-sans-latin-wght-v44.woff2` | Google Fonts | SIL OFL 1.1 | `fonts/OFL.txt` | Anyone | Keep licence with font | Claude (Phase 3) | 2026-12-09 |
 | Sector icons (inline SVG) | Lucide | ISC | `docs/implementation/THIRD_PARTY_NOTICES.md` | Anyone | Keep notice | Claude (Phase 3) | 2026-12-09 |

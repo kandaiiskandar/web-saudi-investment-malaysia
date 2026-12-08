@@ -1,4 +1,5 @@
 import type { Approval } from './types'
+import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
 
 /**
  * Image manifest — the only place image paths, dimensions, alt text and rights live.
@@ -197,7 +198,7 @@ export const logo = {
   height: 90,
   rights: {
     approval: {
-      status: 'pending',
+      ...OWNER_APPROVAL_2026_12_09,
       matrixId: 'C-19',
       note: 'Reference copy from the original website. Needs supplied master file + written usage confirmation for the Malaysian domain.',
     },
@@ -238,7 +239,7 @@ export const favicon = {
     { path: '/favicons/favicon-emblem-32.png' as PublicPath, size: 32 },
   ],
   rights: {
-    approval: { status: 'pending', matrixId: 'C-20', note: 'Emblem crop from the reference logo; needs the logo master (C-19) and approval of the crop.' },
+    approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-20', note: 'Emblem crop from the reference logo; needs the logo master (C-19) and approval of the crop.' },
     source: 'Cropped from public/images/branding/sig-logo-reference-350x90.png (x 1–78, y 6–83) by scripts/assets/build-image-assets.mjs',
     licence: null,
   } satisfies ImageRights,

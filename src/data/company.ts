@@ -1,4 +1,5 @@
 import type { Governed } from '../config/types'
+import { OWNER_APPROVAL_2026_12_09 } from '../config/ownerApproval'
 
 /**
  * Corporate copy captured verbatim from the original Saudi Investment Group homepage
@@ -28,7 +29,7 @@ export const aboutUs: ScopedBlock<AboutParagraph>[] = [
       lead: 'Saudi Investment Group (SIG)',
       text: ' is a leading global investment vehicle with assets under management in the sectors of healthcare, sports & leisure, real estate (commercial & residential).',
     },
-    approval: { status: 'draft', matrixId: 'C-05', note: '"Leading global" and AUM claims unverified; counsel review (OQ 4, 5).' },
+    approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-05', note: '"Leading global" and AUM claims unverified; counsel review (OQ 4, 5).' },
     source: SRC('home-about-p1'),
     scope: 'sig-global',
   },
@@ -36,7 +37,7 @@ export const aboutUs: ScopedBlock<AboutParagraph>[] = [
     value: {
       text: 'SIG offers a range of alternative and traditional investment strategies to investors (institutional and private) around the world.',
     },
-    approval: { status: 'draft', matrixId: 'C-06', note: 'May describe a regulated activity in Malaysia; counsel review.' },
+    approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-06', note: 'May describe a regulated activity in Malaysia; counsel review.' },
     source: SRC('home-about-p2'),
     scope: 'sig-global',
   },
@@ -44,7 +45,7 @@ export const aboutUs: ScopedBlock<AboutParagraph>[] = [
     value: {
       text: 'Founded in 2014, the Company seeks to provide its investors with risk-adjusted returns in a management structure that closely aligns the interests of investors and managers. SIG has continued to evolve from a dedicated private equity investment firm to a diversified asset management company.',
     },
-    approval: { status: 'draft', matrixId: 'C-07', note: '2014 refers to the Saudi entity.' },
+    approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-07', note: '2014 refers to the Saudi entity.' },
     source: SRC('home-about-p3'),
     scope: 'sig-global',
   },
@@ -72,7 +73,7 @@ export const investmentStrategy: ScopedBlock<StrategyContent> = {
       'Real Estate (residential & commercial)',
     ],
   },
-  approval: { status: 'draft', matrixId: 'C-08/C-09', note: 'Verbatim; portfolio claim in list item 1 needs approval.' },
+  approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-08/C-09', note: 'Verbatim; portfolio claim in list item 1 needs approval.' },
   source: `${SRC('home-strategy-p')}; ${SRC('home-strategy-list')}`,
   scope: 'sig-global',
 }

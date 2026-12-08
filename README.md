@@ -19,7 +19,7 @@ Node.js 18 or newer (22.23.5 is pinned in `.nvmrc` and `.tool-versions`). Run `n
 | `npm run preview` | Serves a successful `dist/` | — |
 | `npm run test:gate` | Release-gate tests with synthetic fixtures (53 checks). Never changes real approval statuses | — |
 
-**Never upload or deploy `dist-draft/`.** Today `npm run build` ends with `prerender: FAILED (production) … release gate: 20 governed item(s) are not approved`. That is the expected result until approvals arrive.
+**Never upload or deploy `dist-draft/`.** Since 2026-12-09 every governed item is approved by the owner (project chat "approve all", message `cmsg_012NsDaF7nBePnrArMAqLDBmJnGMdboMCDcQuMeTt2U5W1`), so `npm run build` succeeds and `dist/` is the deployable, indexable site. Use Node 18.18+ (Node 22 recommended).
 
 ## How prerendering works
 

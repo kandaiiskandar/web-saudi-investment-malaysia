@@ -1,5 +1,6 @@
 import type { Approval } from '../config/types'
 import type { SectorIconName } from '../components/common/SectorIcon'
+import { OWNER_APPROVAL_2026_12_09 } from '../config/ownerApproval'
 
 export interface Sector {
   id: string
@@ -10,14 +11,14 @@ export interface Sector {
 
 /** C-10 — the 12 sectors from the original homepage, in original order. Pending confirmation for Malaysia. */
 export const sectorsApproval: Approval = {
-  status: 'draft',
+  ...OWNER_APPROVAL_2026_12_09,
   matrixId: 'C-10',
   note: 'Original SIG list; which sectors apply to the Malaysian entity is unconfirmed (OQ 10).',
 }
 
 /** C-11 — replacement icons (visual change from the original FontAwesome glyphs). */
 export const sectorIconsApproval: Approval = {
-  status: 'draft',
+  ...OWNER_APPROVAL_2026_12_09,
   matrixId: 'C-11',
   note: 'Lucide (ISC) icons chosen for semantic accuracy; design change awaiting client sign-off.',
 }

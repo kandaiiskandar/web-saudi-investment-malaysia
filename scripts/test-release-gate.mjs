@@ -54,7 +54,8 @@ expect('A11 approved with invalid date is rejected', !v(mutate((f) => (f[3].appr
 expect('A12 missing required category is rejected', !v(mutate((f) => f.splice(8, 1))).ok)
 expect('A13 non-array manifest is rejected', !v({}).ok)
 const real = v(server.getReleaseManifest())
-expect('A14 real project manifest is currently blocked (expected while approvals are open)', !real.ok, `${real.problems.length}/${real.checked} items open`)
+// Since 2026-12-09 the owner has approved every item; the real manifest must pass, each with approver, date and evidence.
+expect('A14 real project manifest passes (all items approved with evidence)', real.ok, `${real.problems.length}/${real.checked} items open`)
 const realCategories = new Set(server.getReleaseManifest().map((i) => i.category))
 expect('A15 real manifest covers every required category', CATEGORIES.every((c) => realCategories.has(c)))
 // Phase 3.1: real images replaced the placeholders, but their rights are unverified — each must still block.

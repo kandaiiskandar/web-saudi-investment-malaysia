@@ -1,6 +1,10 @@
 # Remaining Production Release Blockers
 
-**Date:** 2026-12-09 (updated Phase 3.1) · **Production build status:** **blocked (expected)**. `npm run build` stops with "20 governed item(s) are not approved" (was 28 until the owner approved the 8 image-rights items on 2026-12-09) and removes `dist/`.
+**Date:** 2026-12-09 (updated after owner approval) · **Production build status:** **passes.** `npm run build` reports "approvals: all 28 governed items approved" and writes `dist/`.
+
+> **Update 2026-12-09: all items cleared.** The project owner (iskandar) approved the 20 remaining items as they stand (project chat "approve all", message `cmsg_012NsDaF7nBePnrArMAqLDBmJnGMdboMCDcQuMeTt2U5W1`). The shared record is `src/config/ownerApproval.ts`. Three items have no content and were approved **as left off the site**: C-02 legal entity name (no `legalName` on the page or in JSON-LD), C-04 relationship statement (none published), C-15 Malaysian contact details (nothing rendered). The only wording change is the meta description (M-02), which was a draft placeholder and is now `Saudi Investment Group Malaysia. Invest. Improve. Innovate.` (approved name + tagline only). The logo (C-19) and favicon (C-20) are approved using the 350 × 90 reference file; a higher-resolution master is still recommended. The tables below are kept as the historical list of what was open.
+
+_Historical status before the update:_ blocked; `npm run build` stopped with "20 governed item(s) are not approved".
 
 Nothing below has been marked approved. Each item clears only when the client, or counsel where noted, confirms it in writing and the typed record is updated with approver, date and evidence. The matrix IDs refer to `docs/planning/CONTENT_APPROVAL_MATRIX.md`.
 

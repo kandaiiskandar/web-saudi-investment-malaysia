@@ -19,7 +19,7 @@ Node.js 18 or newer (22.23.5 is pinned in `.nvmrc` and `.tool-versions`). Run `n
 | `npm run preview` | Serves a successful `dist/` | — |
 | `npm run test:gate` | Release-gate tests with synthetic fixtures (53 checks). Never changes real approval statuses | — |
 
-**Never upload or deploy `dist-draft/`.** Today `npm run build` ends with `prerender: FAILED (production) … release gate: 28 governed item(s) are not approved`. That is the expected result until approvals arrive.
+**Never upload or deploy `dist-draft/`.** Today `npm run build` ends with `prerender: FAILED (production) … release gate: 20 governed item(s) are not approved`. That is the expected result until approvals arrive.
 
 ## How prerendering works
 
@@ -89,7 +89,7 @@ While an item is unapproved, the page shows a visible **Draft** marker with its 
 
 ## Replacing images
 
-Since Phase 3.1 the page uses the eight images the owner supplied (`docs/assets/`). Their usage rights are unverified, so every slot is still `pending` and blocks the release. Images are produced by `node scripts/assets/build-image-assets.mjs --src=<folder>` (needs FFmpeg, cwebp, macOS `sips` and Chrome; nothing is added to `package.json`). To replace one, re-run the script with a **new filename**, update the slot's `photoVariant(...)` call in `src/config/images.ts`, record the licence in `docs/implementation/ASSET_STATUS.md`, and only then approve the slot's `rights.approval`. `ResponsiveImage` already renders `<picture>` with AVIF → WebP → fallback, `srcset`/`sizes`, an art-directed mobile hero, and lazy loading for everything below the fold. The logo in use is an unmodified reference copy (350 × 90 PNG). Replace it with the supplied master once it arrives, without editing or recolouring it.
+Since Phase 3.1 the page uses the eight images the owner supplied (`docs/assets/`). The owner approved their usage rights on 2026-12-09 (recorded in `docs/implementation/ASSET_STATUS.md`). Images are produced by `node scripts/assets/build-image-assets.mjs --src=<folder>` (needs FFmpeg, cwebp, macOS `sips` and Chrome; nothing is added to `package.json`). To replace one, re-run the script with a **new filename**, update the slot's `photoVariant(...)` call in `src/config/images.ts`, record the licence in `docs/implementation/ASSET_STATUS.md`, and only then approve the slot's `rights.approval`. `ResponsiveImage` already renders `<picture>` with AVIF → WebP → fallback, `srcset`/`sizes`, an art-directed mobile hero, and lazy loading for everything below the fold. The logo in use is an unmodified reference copy (350 × 90 PNG). Replace it with the supplied master once it arrives, without editing or recolouring it.
 
 ## Adding a future page
 

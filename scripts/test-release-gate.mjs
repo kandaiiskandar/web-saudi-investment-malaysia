@@ -57,14 +57,14 @@ const real = v(server.getReleaseManifest())
 // Rev 2 homepage (2026-12-11): only the new homepage copy (H-xx, awaiting Sheikh approval per the brief §1.3)
 // may be open; every other item stays approved with approver, date and evidence.
 const realOpen = real.problems.map((p) => p.id)
-expect('A14 real manifest: only Rev 2 homepage items (home-*) are open', !real.ok && realOpen.every((id) => id.startsWith('home-')), `${realOpen.length}/${real.checked} open: ${realOpen.join(', ')}`)
+expect('A14 real manifest: only Rev 2 homepage items (home-*, meta title + description) are open', !real.ok && realOpen.every((id) => id.startsWith('home-') || id === 'meta-title' || id === 'meta-description'), `${realOpen.length}/${real.checked} open: ${realOpen.join(', ')}`)
 const realCategories = new Set(server.getReleaseManifest().map((i) => i.category))
 expect('A15 real manifest covers every required category', CATEGORIES.every((c) => realCategories.has(c)))
 // Phase 3.1: real images replaced the placeholders, but their rights are unverified — each must still block.
 const media = server.getReleaseManifest().filter((i) => i.category === 'media-rights')
 const mediaBlocked = media.filter((i) => real.problems.some((p) => p.id === i.id))
-// Rev 2 homepage: hero + About image + social image.
-expect('A16 every image slot + social image has a rights record in the manifest', media.length === 3, `${media.length} media items`)
+// Rev 2 homepage: 2 hero slides + About image + social image.
+expect('A16 every image slot + social image has a rights record in the manifest', media.length === 4, `${media.length} media items`)
 // After the owner's approval (2026-12-09) every media item must either block or carry full evidence.
 const fullyEvidenced = (i) => i.approval?.status === 'approved' && i.approval.approvedBy && /^\d{4}-\d{2}-\d{2}$/.test(i.approval.approvedOn ?? '') && i.approval.evidence
 expect('A17 each image is either blocking or approved with approver, date and evidence', media.every((i) => mediaBlocked.includes(i) || fullyEvidenced(i)), `${mediaBlocked.length}/${media.length} blocked`)

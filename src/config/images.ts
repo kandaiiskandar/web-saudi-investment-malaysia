@@ -131,6 +131,21 @@ export const heroImage: ImageSlot = {
   rights: suppliedRights('C-28', '02.jpeg'),
 }
 
+/** Second hero slide (the reference hero rotates several photos). Stand-in: source 01, Phase 3.1 crops. */
+export const heroImage2: ImageSlot = {
+  id: 'hero-2',
+  description: 'Hero slide 2 — illuminated world map with network connections (source 01)',
+  alt: '',
+  desktop: photoVariant('hero', 'hero-global-investment', [12, 5], [640, 960, 1280, 1536], 1280),
+  mobile: photoVariant('hero', 'hero-global-investment-mobile', [4, 3], [480, 800, 1200], 800),
+  objectPosition: '50% 45%',
+  placeholder: false,
+  rights: suppliedRights('C-27', '01.jpeg'),
+}
+
+/** Hero slideshow order. */
+export const heroSlides: ImageSlot[] = [heroImage, heroImage2]
+
 export const aboutImage: ImageSlot = {
   id: 'about',
   description: 'About the team — glass office towers seen from below (source 06)',
@@ -200,4 +215,4 @@ export const favicon = {
   } satisfies ImageRights,
 }
 
-export const allImageSlots: ImageSlot[] = [heroImage, aboutImage]
+export const allImageSlots: ImageSlot[] = [...heroSlides, aboutImage]

@@ -9,7 +9,7 @@ export function ClosingInvitation() {
   const c = closing.value
   return (
     <section className="cta-banner section-block" id="contact" aria-labelledby="cta-title" {...contentStatusAttr(closing.approval)}>
-      <div className="cta-banner__inner">
+      <div className="cta-banner__inner" data-reveal>
         <p className="eyebrow eyebrow--center">{c.eyebrow}</p>
         <h2 id="cta-title" className="display display--center">
           {c.title}

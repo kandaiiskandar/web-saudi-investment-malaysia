@@ -5,9 +5,11 @@ import { Hero } from './components/home/Hero'
 import { AboutTeam } from './components/home/AboutTeam'
 import { OurWork } from './components/home/OurWork'
 import { ClosingInvitation } from './components/home/ClosingInvitation'
+import { useReveal } from './components/common/useReveal'
 
 /** Homepage composition — section order from the Rev 2 brief §02 (11 Dec 2026). */
 export default function App() {
+  useReveal()
   return (
     <>
       <SkipLink />

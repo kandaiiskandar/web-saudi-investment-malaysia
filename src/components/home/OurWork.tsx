@@ -1,3 +1,4 @@
+import type React from 'react'
 import { contentStatusAttr } from '../../config/types'
 import { ourWork } from '../../data/homepage'
 
@@ -11,7 +12,7 @@ export function OurWork() {
       </h2>
       <ol className="work__grid">
         {w.items.map((item, i) => (
-          <li key={item.id} className="work__cell">
+          <li key={item.id} className="work__cell" data-reveal style={{ '--reveal-delay': i } as React.CSSProperties}>
             <span className="work__num" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>

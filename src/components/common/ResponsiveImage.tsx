@@ -16,13 +16,15 @@ interface ResponsiveImageProps {
   /** Above-the-fold LCP image: eager + high fetch priority. Everything else lazy-loads. */
   priority?: boolean
   className?: string
+  /** Load immediately but at low priority (e.g. later hero slides). */
+  eager?: boolean
 }
 
 /**
  * Native responsive image: <picture> with AVIF → WebP → fallback sources, optional
  * art-directed mobile crop (< 768 px), and intrinsic width/height to prevent layout shift.
  */
-export function ResponsiveImage({ image, sizes, priority = false, className }: ResponsiveImageProps) {
+export function ResponsiveImage({ image, sizes, priority = false, className, eager = false }: ResponsiveImageProps) {
   const sources = (variant: ImageVariant, media?: string) =>
     variant.sources.map((source) => (
       <source
@@ -54,9 +56,9 @@ export function ResponsiveImage({ image, sizes, priority = false, className }: R
         width={image.desktop.width}
         height={image.desktop.height}
         alt={image.alt}
-        loading={priority ? 'eager' : 'lazy'}
+        loading={priority || eager ? 'eager' : 'lazy'}
         decoding={priority ? 'auto' : 'async'}
-        fetchPriority={priority ? 'high' : undefined}
+        fetchPriority={priority ? 'high' : eager ? 'low' : undefined}
         style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
       />
     </picture>

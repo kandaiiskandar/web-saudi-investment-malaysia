@@ -7,23 +7,22 @@ import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
  * by src/head/renderHead.ts; index.html contains only the <!--app-head--> placeholder.
  */
 
-/** M-01 — depends on C-01. */
+/**
+ * M-01 — Rev 2 (2026-12-11): working name + the brief's hero heading (§1.3, §2.1).
+ * Pending with the rest of the Rev 2 homepage (Sheikh approval, brief §1.3).
+ */
 export const pageTitle: Governed<string> = {
-  value: 'Saudi Investment Group Malaysia — Invest. Improve. Innovate.',
-  approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'M-01', note: 'Depends on display name C-01.' },
-  source: 'CONTENT_APPROVAL_MATRIX.md M-01',
+  value: 'SIG Malaysia | Supporting Saudi Investment Group in Malaysia',
+  approval: { status: 'pending', matrixId: 'M-01', note: 'Rev 2: working name + hero heading from the brief; awaiting homepage approval.' },
+  source: 'SIG_Malaysia_Website_Brief_Rev2.pdf §1.3 + §2.1',
 }
 
-/**
- * M-02 — cannot be finalised until the relationship (C-04) and activities (C-12) are approved.
- * The draft text deliberately makes no corporate claim.
- */
+/** M-02 — Rev 2: the brief's footer standing description, verbatim (§6.3). */
 export const pageDescription: Governed<string> = {
   value:
-    // Built only from already-approved wording (display name C-01 + tagline C-22); no new claim.
-    'Saudi Investment Group Malaysia. Invest. Improve. Innovate.',
-  approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'M-02', note: 'Approved 2026-12-09. Draft text ("Draft homepage … pending") replaced by name + tagline so production does not publish the word Draft.' },
-  source: 'Display name (C-01) + tagline (C-22); no corporate claim',
+    'SIG Malaysia supports Saudi Investment Group through local research, project introductions and coordination with Malaysian partners.',
+  approval: { status: 'pending', matrixId: 'M-02', note: 'Rev 2: standing description from the brief §6.3; awaiting homepage approval.' },
+  source: 'SIG_Malaysia_Website_Brief_Rev2.pdf §6.3',
 }
 
 /** M-03 — social title/description reuse M-01/M-02; image alt below. */

@@ -500,6 +500,12 @@ html:not(.js) .lang-drop__btn {
 .hero__media {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.hero__media--active {
+  opacity: 1;
   animation: kenburns 7s ease forwards;
 }
 
@@ -644,6 +650,138 @@ html:not(.js) .lang-drop__btn {
     min-width: 240px;
     text-align: center;
   }
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.hero__dots {
+  position: absolute;
+  right: 7%;
+  bottom: 48px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.hero__dot {
+  width: 28px;
+  height: 2px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+/* Larger hit area without changing the 2 px marker. */
+.hero__dot {
+  background-clip: content-box;
+  padding: 10px 0;
+  box-sizing: content-box;
+}
+
+.hero__dot--active {
+  width: 48px;
+  background-color: var(--gold-light);
+}
+
+@keyframes heroProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.hero__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gold-light);
+  animation: heroProgress 6s linear forwards;
+}
+
+.hero__scroll {
+  position: absolute;
+  right: 4rem;
+  bottom: 5.5rem;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 1100px) {
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__dots {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+/* ---------- Scroll reveal (reference: .rv / .rv-l, 0.75 s, 28 px) ----------
+   Hidden state applies only after JS has set html.reveal-ready, so content is always
+   visible without JavaScript and for visitors who prefer reduced motion. */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes revealLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+}
+
+.reveal-ready [data-reveal][data-revealed] {
+  animation: revealUp 0.75s cubic-bezier(0.22, 0.68, 0, 1.1) forwards;
+  animation-delay: calc(var(--reveal-delay, 0) * 0.1s);
+}
+
+.reveal-ready [data-reveal='left'][data-revealed] {
+  animation-name: revealLeft;
 }
 
 /* ---------- About the team ---------- */

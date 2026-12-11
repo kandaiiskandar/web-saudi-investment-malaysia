@@ -1,4 +1,5 @@
-import { LOCALE, SITE_URL, SITE_ORIGIN, THEME_COLOR, displayName } from '../config/site'
+import { LOCALE, SITE_URL, SITE_ORIGIN, THEME_COLOR } from '../config/site'
+import { workingName } from '../data/homepage'
 import { pageDescription, pageTitle, socialImageAlt } from '../config/seo'
 import { MOBILE_MEDIA, favicon, heroImage, socialImage, type ImageVariant } from '../config/images'
 import { escapeHtml as e, serializeJsonLd } from './escape'
@@ -76,7 +77,7 @@ export function renderHead(mode: HeadMode): string {
     ...(heroImage.mobile ? [heroPreload(heroImage.mobile, MOBILE_MEDIA)] : []),
     // Open Graph (Facebook, LinkedIn, WhatsApp, Telegram)
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${e(displayName.value)}" />`,
+    `<meta property="og:site_name" content="${e(workingName.value)}" />`,
     `<meta property="og:title" content="${e(title)}" />`,
     `<meta property="og:description" content="${e(description)}" />`,
     `<meta property="og:url" content="${e(SITE_URL)}" />`,

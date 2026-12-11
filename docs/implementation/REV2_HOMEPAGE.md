@@ -18,3 +18,32 @@ Source: `SIG_Malaysia_Website_Brief_Rev2.pdf` (11 Dec 2026), supplied by the own
 
 ## Verification
 `npx tsc -b`, `npm run test:gate` (53/53), `npm run build:local` OK, no console errors, no horizontal overflow at 390 px, Escape closes the mobile menu and returns focus. Screenshots: `docs/qa/rev2-homepage/`.
+
+## Requirement check (2026-12-11, second pass)
+
+Second pass added: hero rotation with slide markers, progress bar and "Scroll" cue; scroll-reveal animations; and the page title, description and og:site_name taken from the brief (title "SIG Malaysia | Supporting Saudi Investment Group in Malaysia", description = §6.3 standing description, both pending).
+
+| Brief | Requirement | Status |
+|---|---|---|
+| 1.1 | Reference nav order, typography, colours, spacing | Met |
+| 1.1 | Hero treatment (full-screen photo, gradient, rotation, markers, progress, scroll cue) | Met (2 stand-in slides; the reference rotates 3) |
+| 1.1 | Buttons, footer | Met |
+| 1.1 | Cards, gallery interaction | Not on the homepage (Investments / Gallery pages) |
+| 1.1 | Approved SIG assets + Malaysian photography, same crop | **Waiting on owner**: download OK for the reference images / logo, or Malaysian photos |
+| 1.1 | Logo leads to Home | Met (shows as a white disc over dark until the reference logo file is used) |
+| 1.1 | Menu order; Get in Touch in header | Met |
+| 1.1 | EN / العربية selector; RTL when Arabic is ready | Met (Arabic disabled until the reviewed edition) |
+| 1.2 | Malaysian support role in first screen and footer | Met |
+| 1.2 | Statistics strip replaced by four functions | Met |
+| 1.2 | Portfolio-card layout for sectors | Not on the homepage (§02 doesn't list it; Investments page) |
+| 1.2 | Leadership and local contact slots reserved | Nothing shown on the homepage; slots belong to About / Contact |
+| 1.3 | Working name in the private preview | Met |
+| 1.3 | Sheikh approval of name, logo, homepage | **Waiting**: H-01–H-06, M-01, M-02 pending; production build blocked |
+| 2.1 | Hero copy + two buttons → Contact / Approach | Copy met; buttons scroll to sections until those pages exist |
+| 2.2 | About copy + "Meet SIG Malaysia" → About | Copy met; link inactive until About exists |
+| 2.3 | Four functions | Met |
+| 2.4 | Closing copy + button → Contact | Copy met; button inactive until Contact exists |
+| 6.3 | Standing description + 7 links | Met (6 page links inactive until built) |
+| 6.4 | Enquiry routing, privacy notice, legal name, local contacts | **Waiting on details** (no form on the homepage) |
+| 6.4 | No live project names, deal terms or counterparty logos | Met (reference logo marquee and portfolio left out) |
+| — | Social share image | Not met: still the Phase 3.1 image with the old name/tagline; regenerate once logo and photos are final |

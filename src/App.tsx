@@ -2,29 +2,23 @@ import { SkipLink } from './components/layout/SkipLink'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/home/Hero'
-import { Introduction } from './components/home/Introduction'
-import { FeatureCards } from './components/home/FeatureCards'
-import { MediaBand } from './components/home/MediaBand'
-import { AboutUs } from './components/home/AboutUs'
-import { InvestmentStrategy } from './components/home/InvestmentStrategy'
-import { InvestmentSectors } from './components/home/InvestmentSectors'
+import { AboutTeam } from './components/home/AboutTeam'
+import { OurWork } from './components/home/OurWork'
+import { ClosingInvitation } from './components/home/ClosingInvitation'
+import { useReveal } from './components/common/useReveal'
 
-/** Homepage composition. Section order is fixed by the approved design (brief §9). */
+/** Homepage composition — section order from the Rev 2 brief §02 (11 Dec 2026). */
 export default function App() {
+  useReveal()
   return (
     <>
       <SkipLink />
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Introduction />
-        <FeatureCards />
-        <MediaBand id="collaboration" />
-        <AboutUs />
-        <MediaBand id="growth" />
-        <InvestmentStrategy />
-        <MediaBand id="sustainability" />
-        <InvestmentSectors />
+        <AboutTeam />
+        <OurWork />
+        <ClosingInvitation />
       </main>
       <Footer />
     </>

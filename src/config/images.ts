@@ -1,5 +1,5 @@
 import type { Approval } from './types'
-import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
+import { OWNER_APPROVAL_2026_12_11, OWNER_APPROVAL_2026_12_11_PHOTOS } from './ownerApproval'
 
 /**
  * Image manifest — the only place image paths, dimensions, alt text and rights live.
@@ -101,108 +101,71 @@ const OWNER_IMAGE_APPROVAL = {
   evidence: 'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B: "approve all the images" (2026-12-08T17:49:09Z)',
 } as const
 
-const suppliedRights = (matrixId: string, sourceFile: string): ImageRights => ({
+
+/**
+ * Rev 2 homepage (2026-12-11): the photos used on the visual master, https://saudiinvestment.group/,
+ * copied one to one at the owner's request (same files, same order, same cover treatment).
+ * Sources: /wp-content/uploads/2026/09/{img2,slide2,banner2}.jpg (hero rotation) and temp-700x900.jpg
+ * (About). Encoded by scripts/assets/build-rev2-assets.mjs --set=group; no recrop or edit.
+ */
+const groupPhotoRights = (matrixId: string, file: string): ImageRights => ({
   approval: {
-    ...OWNER_IMAGE_APPROVAL,
+    ...OWNER_APPROVAL_2026_12_11_PHOTOS,
     matrixId,
-    note:
-      'Approved by the project owner. Origin as recorded: downloaded via ChatGPT (images.openai.com); no creator or licence document is on file. ' +
-      'The owner accepts responsibility for the right to use it — see docs/implementation/ASSET_STATUS.md.',
+    note: 'Saudi Investment Group website photo reused unchanged on the SIG Malaysia site at the owner\'s request.',
   },
-  source: `Project owner, supplied 2026-12-09 as ${sourceFile} (download metadata: images.openai.com via chatgpt.com)`,
+  source: `https://saudiinvestment.group/wp-content/uploads/2026/09/${file} (downloaded 2026-12-11)`,
   licence: null,
 })
 
-export const heroImage: ImageSlot = {
-  id: 'hero',
-  description: 'Hero — illuminated world map with network connections (source 01)',
-  alt: 'Illuminated world map at night with glowing network lines connecting the continents',
-  desktop: photoVariant('hero', 'hero-global-investment', [12, 5], [640, 960, 1280, 1536], 1280),
-  mobile: photoVariant('hero', 'hero-global-investment-mobile', [4, 3], [480, 800, 1200], 800),
-  objectPosition: '50% 45%',
+const groupHero = (n: 1 | 2 | 3, file: string, ratio: readonly [number, number], widths: readonly number[], jpg: number): ImageSlot => ({
+  id: n === 1 ? 'hero' : `hero-${n}`,
+  description: `Hero slide ${n} — Riyadh skyline (group website ${file})`,
+  alt: '',
+  desktop: photoVariant('hero', `group-hero-${n}`, ratio, widths, jpg),
+  objectPosition: '50% 50%',
   placeholder: false,
-  rights: suppliedRights('C-27', '01.jpeg'),
-}
+  rights: groupPhotoRights('C-27', file),
+})
 
-export const cardImages: Record<'about-sig' | 'investment-thesis' | 'where-we-are', ImageSlot> = {
-  'about-sig': {
-    id: 'card-about-sig',
-    description: 'Card C1 — city skyline at dusk with a landmark tower (source 02)',
-    alt: '',
-    desktop: photoVariant('cards', 'card-about-sig', [3, 2], [400, 800, 1200], 800),
-    objectPosition: '50% 40%',
-    placeholder: false,
-    rights: suppliedRights('C-28', '02.jpeg'),
-  },
-  'investment-thesis': {
-    id: 'card-investment-thesis',
-    description: 'Card C2 — hand with pen reviewing printed charts (source 03)',
-    alt: '',
-    desktop: photoVariant('cards', 'card-investment-thesis', [3, 2], [400, 800, 1200], 800),
-    objectPosition: '35% 50%',
-    placeholder: false,
-    rights: suppliedRights('C-28', '03.jpeg'),
-  },
-  'where-we-are': {
-    id: 'card-where-we-are',
-    description: 'Card C3 — glass globe on a dark blue surface (source 04)',
-    alt: '',
-    desktop: photoVariant('cards', 'card-global-presence', [3, 2], [400, 800, 1200], 800),
-    objectPosition: '65% 50%',
-    placeholder: false,
-    rights: suppliedRights('C-28', '04.jpeg'),
-  },
-}
+export const heroSlides: ImageSlot[] = [
+  groupHero(1, 'img2.jpg', [3, 2], [640, 1024, 1536], 1024),
+  groupHero(2, 'slide2.jpg', [2560, 1340], [640, 1280, 1920], 1280),
+  groupHero(3, 'banner2.jpg', [16, 9], [640, 1280, 1920], 1280),
+]
+export const heroImage: ImageSlot = heroSlides[0]
 
-export type MediaBandId = 'collaboration' | 'growth' | 'sustainability'
-
-export const mediaBandImages: Record<MediaBandId, ImageSlot> = {
-  collaboration: {
-    id: 'band-collaboration',
-    description: 'Band B1 — interlocking glass puzzle pieces (source 05; 900 px source, see audit)',
-    alt: '',
-    desktop: photoVariant('banners', 'banner-strategic-collaboration', [16, 5], [640, 900], 900),
-    objectPosition: '35% 50%',
-    placeholder: false,
-    rights: suppliedRights('C-29', '05.jpeg'),
-  },
-  growth: {
-    id: 'band-growth',
-    description: 'Band B2 — glass office towers seen from below (source 06)',
-    alt: '',
-    desktop: photoVariant('banners', 'banner-corporate-growth', [16, 5], [640, 1280, 1536], 1280),
-    objectPosition: '50% 40%',
-    placeholder: false,
-    rights: suppliedRights('C-29', '06.jpeg'),
-  },
-  sustainability: {
-    id: 'band-sustainability',
-    description: 'Band B3 — wind turbines on green coastal hills (source 07)',
-    alt: '',
-    desktop: photoVariant('banners', 'banner-sustainable-future', [16, 5], [640, 1280, 1920], 1280),
-    objectPosition: '50% 60%',
-    placeholder: false,
-    rights: suppliedRights('C-29', '07.jpeg'),
-  },
+export const aboutImage: ImageSlot = {
+  id: 'about',
+  description: 'About the team — historic clock tower (group website temp-700x900.jpg)',
+  alt: '',
+  desktop: photoVariant('cards', 'group-about', [7, 9], [400, 700], 700),
+  objectPosition: '50% 50%',
+  placeholder: false,
+  rights: groupPhotoRights('C-28', 'temp-700x900.jpg'),
 }
 
 /**
- * L1 / C-19 — logo. No supplied master exists in the repository (checked 2026-12-09).
- * This is the discovery reference PNG, copied byte-for-byte (unmodified) for local review only.
- * Provenance: docs/discovery/reference-assets/original-logo-3.png, captured from
- * https://www.saudi-investment-group.com/ on 2026-12-08 (350 × 90, RGBA PNG).
+ * L1 / C-19 — logo. Rev 2 (2026-12-11): the group logo from the visual master, copied unchanged
+ * (byte-for-byte) at the owner's request: https://saudiinvestment.group/wp-content/uploads/2026/09/sig-logo.png
+ * (276 × 300 RGBA PNG, SHA-256 446a32ef…87f6, downloaded 2026-12-11). Shown white over the hero and
+ * in its original gold on light backgrounds, as the reference does. The SIG Malaysia logo treatment
+ * is still for Sheikh's approval (brief §1.3).
  */
 export const logo = {
-  path: '/images/branding/sig-logo-reference-350x90.png' as PublicPath,
-  width: 350,
-  height: 90,
+  path: '/images/branding/sig-logo-group-276x300.png' as PublicPath,
+  width: 276,
+  height: 300,
   rights: {
     approval: {
-      ...OWNER_APPROVAL_2026_12_09,
+      status: 'approved',
       matrixId: 'C-19',
-      note: 'Reference copy from the original website. Needs supplied master file + written usage confirmation for the Malaysian domain.',
+      approvedBy: 'iskandar (project owner)',
+      approvedOn: '2026-12-11',
+      evidence: 'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmG2A3bAcLVDRFgajh3Bmysx: "ok copy it in" (2026-12-11T11:18:38Z), answering whether to copy the group logo',
+      note: 'Group logo used unchanged; final SIG Malaysia logo treatment awaits Sheikh approval (brief §1.3).',
     },
-    source: 'docs/discovery/reference-assets/original-logo-3.png (saudi-investment-group.com, captured 2026-12-08)',
+    source: 'https://saudiinvestment.group/wp-content/uploads/2026/09/sig-logo.png (Saudi Investment Group website)',
     licence: null,
   } satisfies ImageRights,
 }
@@ -229,20 +192,25 @@ export const socialImage = {
 }
 
 /**
- * F1 / C-20 — favicon: square crop of the circular emblem from the original logo reference PNG
- * (78 × 78 px of source, downscaled only — no redraw, recolour or effect). No 180 px Apple touch
- * icon: the source is too small to produce one without upscaling.
+ * F1 / C-20 — favicon. Rev 2 (2026-12-11): the group site's own favicon set, copied unchanged from
+ * https://saudiinvestment.group/wp-content/uploads/2026/09/cropped-sig-logo-{32x32,192x192,180x180}.png
+ * (square crops of the group logo C-19), with the same sizes and rel values as the reference.
  */
 export const favicon = {
   files: [
-    { path: '/favicons/favicon-emblem-48.png' as PublicPath, size: 48 },
-    { path: '/favicons/favicon-emblem-32.png' as PublicPath, size: 32 },
+    { path: '/favicons/sig-group-32x32.png' as PublicPath, size: 32 },
+    { path: '/favicons/sig-group-192x192.png' as PublicPath, size: 192 },
   ],
+  appleTouchIcon: { path: '/favicons/sig-group-180x180.png' as PublicPath, size: 180 },
   rights: {
-    approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-20', note: 'Emblem crop from the reference logo; needs the logo master (C-19) and approval of the crop.' },
-    source: 'Cropped from public/images/branding/sig-logo-reference-350x90.png (x 1–78, y 6–83) by scripts/assets/build-image-assets.mjs',
+    approval: {
+      ...OWNER_APPROVAL_2026_12_11,
+      matrixId: 'C-20',
+      note: 'Group favicon (crop of the group logo) used unchanged.',
+    },
+    source: 'https://saudiinvestment.group/ favicon set (cropped-sig-logo-*.png)',
     licence: null,
   } satisfies ImageRights,
 }
 
-export const allImageSlots: ImageSlot[] = [heroImage, ...Object.values(cardImages), ...Object.values(mediaBandImages)]
+export const allImageSlots: ImageSlot[] = [...heroSlides, aboutImage]

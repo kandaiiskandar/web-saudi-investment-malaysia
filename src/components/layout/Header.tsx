@@ -1,23 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { headerNav } from '../../config/navigation'
-import { displayName } from '../../config/site'
+import { getInTouch, headerNav } from '../../config/navigation'
 import { logo } from '../../config/images'
+import { workingName } from '../../data/homepage'
 import { NavItem } from '../common/NavItem'
+import { LanguageSwitch } from './LanguageSwitch'
 
-const MENU_ID = 'site-menu'
-const DESKTOP_QUERY = '(min-width: 1024px)'
+const DRAWER_ID = 'mobile-menu'
+const DESKTOP_QUERY = '(min-width: 1101px)'
+const SOLID_AFTER = 60
 
 /**
- * Sticky corporate header with disclosure navigation (Amendment C):
- * - one list of links for all widths; below 1024 px a native <button> toggles it
- *   (aria-expanded / aria-controls). Not a modal: no focus trap, no scroll lock.
- * - Escape closes and returns focus to the button; activating a link, clicking outside,
- *   tabbing out of the navigation, or widening to desktop also closes it.
- * - Without JavaScript the toggle is hidden by CSS and the list is shown in full.
+ * Fixed header modelled on the reference site (saudiinvestment.group):
+ * transparent over the hero with a white logo and links, solid ivory once the page scrolls.
+ * Desktop (> 1100 px): logo · six links · language selector · Get in Touch.
+ * Mobile: a native <button> toggles a full-screen dark drawer (aria-expanded / aria-controls).
+ * Escape closes and returns focus to the button; activating a link, clicking outside the header,
+ * tabbing out of it, or widening to desktop also closes it. Without JavaScript the header is
+ * solid and the drawer's list is shown in place.
  */
 export function Header() {
   const [open, setOpen] = useState(false)
-  const navRef = useRef<HTMLElement>(null)
+  const [solid, setSolid] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   const close = useCallback((restoreFocus: boolean) => {
@@ -26,7 +30,15 @@ export function Header() {
   }, [])
 
   useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > SOLID_AFTER)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
     if (!open) return
+    const inside = (target: EventTarget | null) => !!headerRef.current && headerRef.current.contains(target as Node)
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -34,10 +46,10 @@ export function Header() {
       }
     }
     const onPointerDown = (event: PointerEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) close(false)
+      if (!inside(event.target)) close(false)
     }
     const onFocusIn = (event: FocusEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) close(false)
+      if (!inside(event.target)) close(false)
     }
     const desktop = window.matchMedia(DESKTOP_QUERY)
     const onDesktop = () => {
@@ -55,19 +67,32 @@ export function Header() {
     }
   }, [open, close])
 
+  const className = ['site-header', solid && !open ? 'site-header--solid' : '', open ? 'site-header--open' : ''].filter(Boolean).join(' ')
+
   return (
-    <header className="site-header">
-      <div className="container site-header__inner">
+    <header ref={headerRef} className={className}>
+      <div className="site-header__bar">
         <a className="site-header__logo" href="/">
-          <img src={logo.path} width={logo.width} height={logo.height} alt={displayName.value} />
+          <img src={logo.path} width={logo.width} height={logo.height} alt={workingName.value} />
         </a>
-        <nav ref={navRef} className={open ? 'site-nav site-nav--open' : 'site-nav'} aria-label="Main">
+        <nav className="site-nav" aria-label="Main">
+          <ul className="site-nav__list">
+            {headerNav.map((entry) => (
+              <li key={entry.id}>
+                <NavItem entry={entry} className="site-nav__link" />
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="site-header__actions">
+          <LanguageSwitch />
+          <NavItem entry={getInTouch} className="header-cta" />
           <button
             ref={toggleRef}
             type="button"
             className="menu-toggle"
             aria-expanded={open}
-            aria-controls={MENU_ID}
+            aria-controls={DRAWER_ID}
             onClick={() => setOpen((value) => !value)}
           >
             <span className="menu-toggle__icon" aria-hidden="true">
@@ -75,16 +100,24 @@ export function Header() {
               <span />
               <span />
             </span>
-            <span className="menu-toggle__label">Menu</span>
+            <span className="visually-hidden">Menu</span>
           </button>
-          <ul id={MENU_ID} className="site-nav__list">
+        </div>
+      </div>
+      <div id={DRAWER_ID} className="mobile-drawer">
+        <nav aria-label="Main (mobile)">
+          <ul className="mobile-drawer__list">
             {headerNav.map((entry) => (
-              <li key={entry.id} className="site-nav__item">
-                <NavItem entry={entry} current={entry.id === 'home'} className="site-nav__link" onNavigate={() => close(false)} />
+              <li key={entry.id}>
+                <NavItem entry={entry} className="mobile-drawer__link" onNavigate={() => close(false)} />
               </li>
             ))}
           </ul>
         </nav>
+        <div className="mobile-drawer__foot">
+          <LanguageSwitch variant="row" />
+          <NavItem entry={getInTouch} className="mobile-drawer__cta" onNavigate={() => close(false)} />
+        </div>
       </div>
     </header>
   )

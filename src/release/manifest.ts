@@ -5,6 +5,7 @@ import { sectorIconsApproval, sectorsApproval } from '../data/investmentSectors'
 import { malaysianContact, saudiHeadquarters } from '../data/contact'
 import { pageDescription, pageTitle, socialImageAlt, structuredDataApproval } from '../config/seo'
 import { allImageSlots, favicon, logo, socialImage } from '../config/images'
+import { aboutTeam, closing, footerDescription, hero, ourWork, workingName } from '../data/homepage'
 
 export interface ReleaseItem {
   id: string
@@ -20,6 +21,13 @@ export interface ReleaseItem {
  */
 export function getReleaseManifest(): ReleaseItem[] {
   return [
+    // Rev 2 homepage copy (brief 11 Dec 2026) — pending Sheikh approval (brief §1.3).
+    { id: 'home-working-name', category: 'corporate-display-name', label: 'Working name "SIG Malaysia" (logo alt, footer)', approval: workingName.approval },
+    { id: 'home-hero', category: 'corporate-identity-relationship', label: 'Homepage hero (support role, intro, buttons)', approval: hero.approval },
+    { id: 'home-about-team', category: 'about-us', label: 'Homepage: About the team', approval: aboutTeam.approval },
+    { id: 'home-our-work', category: 'investment-strategy', label: 'Homepage: Our work in Malaysia (four functions)', approval: ourWork.approval },
+    { id: 'home-closing', category: 'contact-information', label: 'Homepage: closing invitation', approval: closing.approval },
+    { id: 'home-footer-description', category: 'about-us', label: 'Footer standing description', approval: footerDescription.approval },
     { id: 'display-name', category: 'corporate-display-name', label: 'Display name (H1, title, logo alt, JSON-LD)', approval: displayName.approval },
     { id: 'short-name', category: 'corporate-display-name', label: 'Short name "SIG"', approval: shortName.approval },
     { id: 'tagline', category: 'corporate-display-name', label: 'Tagline', approval: tagline.approval },

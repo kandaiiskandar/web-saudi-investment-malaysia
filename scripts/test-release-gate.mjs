@@ -54,14 +54,15 @@ expect('A11 approved with invalid date is rejected', !v(mutate((f) => (f[3].appr
 expect('A12 missing required category is rejected', !v(mutate((f) => f.splice(8, 1))).ok)
 expect('A13 non-array manifest is rejected', !v({}).ok)
 const real = v(server.getReleaseManifest())
-// Since 2026-12-09 the owner has approved every item; the real manifest must pass, each with approver, date and evidence.
+// Since the owner's "approve all" (2026-12-11) every item must pass with approver, date and evidence.
 expect('A14 real project manifest passes (all items approved with evidence)', real.ok, `${real.problems.length}/${real.checked} items open`)
 const realCategories = new Set(server.getReleaseManifest().map((i) => i.category))
 expect('A15 real manifest covers every required category', CATEGORIES.every((c) => realCategories.has(c)))
 // Phase 3.1: real images replaced the placeholders, but their rights are unverified — each must still block.
 const media = server.getReleaseManifest().filter((i) => i.category === 'media-rights')
 const mediaBlocked = media.filter((i) => real.problems.some((p) => p.id === i.id))
-expect('A16 every image slot + social image has a rights record in the manifest', media.length === 8, `${media.length} media items`)
+// Rev 2 homepage: 3 hero slides + About image + social image.
+expect('A16 every image slot + social image has a rights record in the manifest', media.length === 5, `${media.length} media items`)
 // After the owner's approval (2026-12-09) every media item must either block or carry full evidence.
 const fullyEvidenced = (i) => i.approval?.status === 'approved' && i.approval.approvedBy && /^\d{4}-\d{2}-\d{2}$/.test(i.approval.approvedOn ?? '') && i.approval.evidence
 expect('A17 each image is either blocking or approved with approver, date and evidence', media.every((i) => mediaBlocked.includes(i) || fullyEvidenced(i)), `${mediaBlocked.length}/${media.length} blocked`)

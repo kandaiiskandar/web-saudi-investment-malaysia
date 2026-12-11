@@ -6,7 +6,7 @@ export const SITE_ORIGIN = 'https://saudiinvestmentgroupmalaysia.com'
 export const SITE_URL = `${SITE_ORIGIN}/`
 
 export const LOCALE = { htmlLang: 'en-MY', ogLocale: 'en_MY' } as const
-export const THEME_COLOR = '#265174'
+export const THEME_COLOR = '#1c2330'
 
 /** C-01 — proposed display name. Pending client confirmation (OQ 3). */
 export const displayName: Governed<string> = {

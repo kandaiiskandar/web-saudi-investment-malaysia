@@ -70,6 +70,7 @@ export function renderHead(mode: HeadMode): string {
     ...(isRelease ? [] : [`<meta name="sig-build" content="${mode} — not for deployment" />`]),
     `<meta name="theme-color" content="${e(THEME_COLOR)}" />`,
     ...favicon.files.map((f) => `<link rel="icon" href="${e(f.path)}" type="image/png" sizes="${f.size}x${f.size}" />`),
+    `<link rel="apple-touch-icon" href="${e(favicon.appleTouchIcon.path)}" />`,
     `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
     `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
     `<link rel="stylesheet" href="${e(GOOGLE_FONTS_CSS)}" />`,

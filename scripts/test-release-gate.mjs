@@ -57,7 +57,7 @@ const real = v(server.getReleaseManifest())
 // Rev 2 homepage (2026-12-11): only the new homepage copy (H-xx, awaiting Sheikh approval per the brief §1.3)
 // may be open; every other item stays approved with approver, date and evidence.
 const realOpen = real.problems.map((p) => p.id)
-expect('A14 real manifest: only Rev 2 homepage items (home-*, meta title + description) are open', !real.ok && realOpen.every((id) => id.startsWith('home-') || id === 'meta-title' || id === 'meta-description'), `${realOpen.length}/${real.checked} open: ${realOpen.join(', ')}`)
+expect('A14 real manifest: only Rev 2 homepage items (home-*, meta title + description) are open', !real.ok && realOpen.every((id) => id.startsWith('home-') || id === 'meta-title' || id === 'meta-description' || id === 'favicon'), `${realOpen.length}/${real.checked} open: ${realOpen.join(', ')}`)
 const realCategories = new Set(server.getReleaseManifest().map((i) => i.category))
 expect('A15 real manifest covers every required category', CATEGORIES.every((c) => realCategories.has(c)))
 // Phase 3.1: real images replaced the placeholders, but their rights are unverified — each must still block.

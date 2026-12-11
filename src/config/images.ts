@@ -1,5 +1,4 @@
 import type { Approval } from './types'
-import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
 
 /**
  * Image manifest — the only place image paths, dimensions, alt text and rights live.
@@ -203,18 +202,24 @@ export const socialImage = {
 }
 
 /**
- * F1 / C-20 — favicon: square crop of the circular emblem from the original logo reference PNG
- * (78 × 78 px of source, downscaled only — no redraw, recolour or effect). No 180 px Apple touch
- * icon: the source is too small to produce one without upscaling.
+ * F1 / C-20 — favicon. Rev 2 (2026-12-11): the group site's own favicon set, copied unchanged from
+ * https://saudiinvestment.group/wp-content/uploads/2026/09/cropped-sig-logo-{32x32,192x192,180x180}.png
+ * (square crops of the group logo C-19), with the same sizes and rel values as the reference.
+ * PENDING: the owner approved copying the logo; explicit approval of this favicon set is not yet recorded.
  */
 export const favicon = {
   files: [
-    { path: '/favicons/favicon-emblem-48.png' as PublicPath, size: 48 },
-    { path: '/favicons/favicon-emblem-32.png' as PublicPath, size: 32 },
+    { path: '/favicons/sig-group-32x32.png' as PublicPath, size: 32 },
+    { path: '/favicons/sig-group-192x192.png' as PublicPath, size: 192 },
   ],
+  appleTouchIcon: { path: '/favicons/sig-group-180x180.png' as PublicPath, size: 180 },
   rights: {
-    approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'C-20', note: 'Emblem crop from the reference logo; needs the logo master (C-19) and approval of the crop.' },
-    source: 'Cropped from public/images/branding/sig-logo-reference-350x90.png (x 1–78, y 6–83) by scripts/assets/build-image-assets.mjs',
+    approval: {
+      status: 'pending',
+      matrixId: 'C-20',
+      note: 'Group favicon (crop of the group logo) used unchanged; awaiting the owner\'s explicit approval.',
+    },
+    source: 'https://saudiinvestment.group/ favicon set (cropped-sig-logo-*.png)',
     licence: null,
   } satisfies ImageRights,
 }

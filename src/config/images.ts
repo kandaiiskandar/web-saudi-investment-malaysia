@@ -1,4 +1,5 @@
 import type { Approval } from './types'
+import { OWNER_APPROVAL_2026_12_11 } from './ownerApproval'
 
 /**
  * Image manifest — the only place image paths, dimensions, alt text and rights live.
@@ -205,7 +206,6 @@ export const socialImage = {
  * F1 / C-20 — favicon. Rev 2 (2026-12-11): the group site's own favicon set, copied unchanged from
  * https://saudiinvestment.group/wp-content/uploads/2026/09/cropped-sig-logo-{32x32,192x192,180x180}.png
  * (square crops of the group logo C-19), with the same sizes and rel values as the reference.
- * PENDING: the owner approved copying the logo; explicit approval of this favicon set is not yet recorded.
  */
 export const favicon = {
   files: [
@@ -215,9 +215,9 @@ export const favicon = {
   appleTouchIcon: { path: '/favicons/sig-group-180x180.png' as PublicPath, size: 180 },
   rights: {
     approval: {
-      status: 'pending',
+      ...OWNER_APPROVAL_2026_12_11,
       matrixId: 'C-20',
-      note: 'Group favicon (crop of the group logo) used unchanged; awaiting the owner\'s explicit approval.',
+      note: 'Group favicon (crop of the group logo) used unchanged.',
     },
     source: 'https://saudiinvestment.group/ favicon set (cropped-sig-logo-*.png)',
     licence: null,

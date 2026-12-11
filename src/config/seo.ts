@@ -1,5 +1,5 @@
 import type { Governed } from './types'
-import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
+import { OWNER_APPROVAL_2026_12_09, OWNER_APPROVAL_2026_12_11 } from './ownerApproval'
 
 /**
  * Page metadata — the single source of truth for <title>, description, Open Graph,
@@ -13,7 +13,7 @@ import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
  */
 export const pageTitle: Governed<string> = {
   value: 'SIG Malaysia | Supporting Saudi Investment Group in Malaysia',
-  approval: { status: 'pending', matrixId: 'M-01', note: 'Rev 2: working name + hero heading from the brief; awaiting homepage approval.' },
+  approval: { ...OWNER_APPROVAL_2026_12_11, matrixId: 'M-01', note: 'Rev 2: working name + hero heading from the brief; awaiting homepage approval.' },
   source: 'SIG_Malaysia_Website_Brief_Rev2.pdf §1.3 + §2.1',
 }
 
@@ -21,7 +21,7 @@ export const pageTitle: Governed<string> = {
 export const pageDescription: Governed<string> = {
   value:
     'SIG Malaysia supports Saudi Investment Group through local research, project introductions and coordination with Malaysian partners.',
-  approval: { status: 'pending', matrixId: 'M-02', note: 'Rev 2: standing description from the brief §6.3; awaiting homepage approval.' },
+  approval: { ...OWNER_APPROVAL_2026_12_11, matrixId: 'M-02', note: 'Rev 2: standing description from the brief §6.3; awaiting homepage approval.' },
   source: 'SIG_Malaysia_Website_Brief_Rev2.pdf §6.3',
 }
 

@@ -54,10 +54,8 @@ expect('A11 approved with invalid date is rejected', !v(mutate((f) => (f[3].appr
 expect('A12 missing required category is rejected', !v(mutate((f) => f.splice(8, 1))).ok)
 expect('A13 non-array manifest is rejected', !v({}).ok)
 const real = v(server.getReleaseManifest())
-// Rev 2 homepage (2026-12-11): only the new homepage copy (H-xx, awaiting Sheikh approval per the brief §1.3)
-// may be open; every other item stays approved with approver, date and evidence.
-const realOpen = real.problems.map((p) => p.id)
-expect('A14 real manifest: only Rev 2 homepage items (home-*, meta title + description) are open', !real.ok && realOpen.every((id) => id.startsWith('home-') || id === 'meta-title' || id === 'meta-description' || id === 'favicon'), `${realOpen.length}/${real.checked} open: ${realOpen.join(', ')}`)
+// Since the owner's "approve all" (2026-12-11) every item must pass with approver, date and evidence.
+expect('A14 real project manifest passes (all items approved with evidence)', real.ok, `${real.problems.length}/${real.checked} items open`)
 const realCategories = new Set(server.getReleaseManifest().map((i) => i.category))
 expect('A15 real manifest covers every required category', CATEGORIES.every((c) => realCategories.has(c)))
 // Phase 3.1: real images replaced the placeholders, but their rights are unverified — each must still block.

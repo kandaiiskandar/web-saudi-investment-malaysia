@@ -14,7 +14,7 @@ Source: `SIG_Malaysia_Website_Brief_Rev2.pdf` (11 Dec 2026), supplied by the own
 - **Images:** the owner asked for the reference images one to one. Downloading them needs the owner's OK (asked 2026-12-11). Until then the same geometry uses already-approved images: hero = 02 (skyline, same subject as the reference hero), About = 06 (7:9 portrait like the reference 700 × 900). The hero is a single image; the reference rotates three. Crops: `scripts/assets/build-rev2-assets.mjs`.
 - **Logo (updated 2026-12-11):** the group logo copied unchanged from saudiinvestment.group (`public/images/branding/sig-logo-group-276x300.png`, owner approval "ok copy it in"). Shown white over the hero and gold when the header turns solid and in the footer, at the reference sizes. The SIG Malaysia logo treatment is still for Sheikh's approval. The favicon now uses the group site's own favicon set (copied unchanged; pending the owner's explicit OK). The social image still uses the old logo.
 - **Fonts** load from Google Fonts like the reference; self-hosting is a follow-up.
-- **Approval:** items H-01–H-06 are `pending` (brief §1.3: the homepage preview goes to Sheikh for approval). `npm run build` is therefore blocked; `npm run build:local` builds the preview.
+- **Approval:** the owner approved all open items on 2026-12-11 ("approve all"): H-01–H-06, M-01, M-02, C-20. `npm run build` now passes (30/30). Sheikh sign-off (brief §1.3) is the owner's to obtain.
 
 ## Verification
 `npx tsc -b`, `npm run test:gate` (53/53), `npm run build:local` OK, no console errors, no horizontal overflow at 390 px, Escape closes the mobile menu and returns focus. Screenshots: `docs/qa/rev2-homepage/`.

@@ -1,95 +1,56 @@
 /*
- * Design tokens — DESIGN_SYSTEM.md. Custom properties only.
- * Breakpoints (mobile-first, used literally in media queries): 640px, 1024px, 1440px.
+ * Design tokens — Rev 2 (2026-12-11). Values measured from the visual master,
+ * https://saudiinvestment.group/ (brief §1.1): palette, type families and spacing.
+ * Breakpoints used literally in media queries: 600px and 1100px (same as the reference).
  */
 :root {
-  /* Brand (measured) */
-  --color-navy: #265174;
-  --color-wordmark: #395e84; /* brand blue: logo wordmark, tagline accent */
-  --color-text: #676767;
-  --color-white: #ffffff;
+  /* Palette */
+  --gold: #877a41;
+  --gold-dark: #5e5228;
+  --gold-light: #a8965a;
+  --gold-pale: #f0ead6;
+  --ivory: #fafaf7;
+  --ivory-2: #ffffff;
+  --ivory-3: #ede7d8;
+  --sand: #e8e2d2; /* statistics-strip background */
+  --dark: #1c2330;
+  --dark-2: #2e3a4e;
+  --text: #1a1a1a;
+  --text-mid: #383838;
+  --text-dim: #5e5e5e;
+  --border: #e2d9c8;
+  --border-dark: #c8b99a;
 
-  /* Derived shades/tints of the navy — no new hues */
-  --color-navy-900: #132a3d;
-  --color-navy-700: #1c3d58;
-  --color-navy-500: #5b7a96; /* 4.50:1 on white */
-  --color-navy-300: #b8c9d9;
-  --color-navy-200: #c9d6e2; /* 5.65:1 on navy */
-  --color-navy-100: #dce5ee;
-  --color-navy-50: #f4f7fa;
-
-  /* Semantic */
-  --color-bg: var(--color-white);
-  --color-surface-alt: var(--color-navy-50);
-  --color-heading: var(--color-navy);
-  --color-body: var(--color-text);
-  --color-body-emphasis: var(--color-navy);
-  --color-link: var(--color-navy);
-  --color-link-hover: var(--color-navy-700);
-  --color-text-muted: var(--color-navy-500);
-  --color-on-navy: var(--color-white);
-  --color-on-navy-muted: var(--color-navy-200);
-  --color-border: var(--color-navy-100);
-  --color-focus: var(--color-navy);
-  --color-focus-on-navy: var(--color-white);
-
-  /* Typography */
-  --font-sans: 'Open Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --fs-h1: clamp(1.75rem, 1.45rem + 1.25vw, 2.25rem);
-  --fs-display: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
-  --fs-h2: clamp(1.5rem, 1.15rem + 1.5vw, 2rem);
-  --fs-h3: clamp(1.1875rem, 1.07rem + 0.5vw, 1.375rem);
-  --fs-tagline: clamp(1.125rem, 0.98rem + 0.6vw, 1.375rem);
-  --fs-sector: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
-  --fs-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
-  --fs-nav: 0.875rem;
-  --fs-nav-desktop: 0.9375rem;
-  --fs-small: 0.875rem;
-  --fs-label: 0.75rem;
-  --lh-body: 1.65;
-  --lh-heading: 1.3;
-  --tracking-caps: 0.04em;
-  --tracking-tagline: 0.08em;
-  --tracking-wide: 0.16em;
-
-  /* Spacing (4 px base) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
-  --space-section: clamp(3rem, 2rem + 4vw, 5rem);
-  --space-gutter: 1.25rem;
-
-  /* Layout */
-  --container-max: 75rem; /* 1200px */
-  --container-narrow: 47.5rem; /* 760px */
-  --container-text: 42rem; /* 672px ≈ 75–78 characters of body text */
-  --header-height: 4.25rem; /* 68px mobile, 88px desktop */
-  --logo-height: 2.625rem; /* 42px mobile, 56px desktop (+17 % vs Phase 3) */
-
-  /* Shape — square corporate components */
-  --radius-0: 0;
-  --radius-circle: 50%;
-  --border-hairline: 1px solid var(--color-border);
-  --border-icon: 2px solid var(--color-navy);
+  /* Type */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Motion */
-  --transition-colour: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  --tr: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --header-h: 110px;
+  --header-h-solid: 72px;
+  --section-pad-y: 7rem;
+  --section-pad-x: 4rem;
 
   /* Layers */
-  --z-header: 100;
-  --z-skip: 200;
+  --z-drawer: 400;
+  --z-header: 500;
+  --z-skip: 600;
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 1100px) {
   :root {
-    --space-gutter: 2rem;
-    --header-height: 5.5rem;
-    --logo-height: 3.5rem;
+    --header-h: 72px;
+    --section-pad-y: 5rem;
+    --section-pad-x: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --section-pad-y: 4rem;
+    --section-pad-x: 1.5rem;
   }
 }

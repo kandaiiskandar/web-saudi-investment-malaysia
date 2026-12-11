@@ -14,6 +14,14 @@ export type HeadMode = 'production' | 'draft' | 'development'
 export const FONT_PATH = '/fonts/open-sans-latin-wght-v44.woff2'
 
 /**
+ * Rev 2 typography matches the visual master (saudiinvestment.group): Cormorant Garamond
+ * (headings) + Jost (text), loaded from Google Fonts exactly as the reference does.
+ * Self-hosting them is a follow-up (needs the font files added to public/fonts/).
+ */
+const GOOGLE_FONTS_CSS =
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap'
+
+/**
  * Local visual review mode (draft and dev only — never emitted in production HTML).
  * Owner's request (2026-12-09): the local preview hides ALL draft indicators by default —
  * inline "Draft" markers and the draft banner — so the design reads as a finished page.
@@ -61,7 +69,9 @@ export function renderHead(mode: HeadMode): string {
     ...(isRelease ? [] : [`<meta name="sig-build" content="${mode} — not for deployment" />`]),
     `<meta name="theme-color" content="${e(THEME_COLOR)}" />`,
     ...favicon.files.map((f) => `<link rel="icon" href="${e(f.path)}" type="image/png" sizes="${f.size}x${f.size}" />`),
-    `<link rel="preload" href="${FONT_PATH}" as="font" type="font/woff2" crossorigin />`,
+    `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
+    `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
+    `<link rel="stylesheet" href="${e(GOOGLE_FONTS_CSS)}" />`,
     heroPreload(heroImage.desktop, heroImage.mobile ? '(min-width: 768px)' : undefined),
     ...(heroImage.mobile ? [heroPreload(heroImage.mobile, MOBILE_MEDIA)] : []),
     // Open Graph (Facebook, LinkedIn, WhatsApp, Telegram)

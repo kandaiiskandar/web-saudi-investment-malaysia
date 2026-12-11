@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { footerNavGroups } from '../../config/navigation'
-import { copyrightHolder } from '../../config/site'
-import { saudiHeadquarters } from '../../data/contact'
+import { footerNav } from '../../config/navigation'
+import { logo } from '../../config/images'
+import { contentStatusAttr } from '../../config/types'
+import { footerDescription, GROUP_SITE, workingName } from '../../data/homepage'
 import { NavItem } from '../common/NavItem'
-import { DraftMarker } from '../common/DraftMarker'
 
 /**
  * Copyright year (Amendment D): server and client both start from the build year
@@ -20,53 +20,38 @@ function useCopyrightYear(): number {
   return year
 }
 
+/** Dark footer in the reference layout (brief §6.3): logo + standing description, page links, group site. */
 export function Footer() {
   const year = useCopyrightYear()
-  const hq = saudiHeadquarters
-
   return (
     <footer className="site-footer">
-      <div className="container site-footer__grid">
-        {footerNavGroups.map((group) => (
-          <section key={group.id} className="footer-group" aria-labelledby={`footer-${group.id}`}>
-            <h2 id={`footer-${group.id}`} className="footer-group__heading">
-              {group.heading}
-            </h2>
-            <ul className="footer-group__list">
-              {group.items.map((item) => (
-                <li key={item.id}>
-                  <NavItem entry={item} className="footer-link" />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        <section className="footer-group" aria-labelledby="footer-address" data-content-status={hq.approval.status}>
-          <h2 id="footer-address" className="footer-group__heading">
-            Corporate Address
+      <div className="site-footer__grid">
+        <div className="site-footer__brand">
+          <img src={logo.path} width={logo.width} height={logo.height} alt={workingName.value} loading="lazy" />
+          <p {...contentStatusAttr(footerDescription.approval)}>{footerDescription.value}</p>
+        </div>
+        <section className="site-footer__col" aria-labelledby="footer-pages">
+          <h2 id="footer-pages" className="site-footer__heading">
+            {workingName.value}
           </h2>
-          <p className="footer-address__label">{hq.value.label}</p>
-          <address className="footer-address">
-            {hq.value.lines.map((line) => (
-              <span key={line} className="footer-address__line">
-                {line}
-              </span>
+          <ul>
+            {footerNav.map((entry) => (
+              <li key={entry.id}>
+                <NavItem entry={entry} className="site-footer__link" />
+              </li>
             ))}
-          </address>
-          <DraftMarker approvals={[hq.approval]} inline>
-            Saudi headquarters shown for review only — not a Malaysian office.
-          </DraftMarker>
+            <li>
+              <a className="site-footer__link" href={GROUP_SITE.href} rel="noopener">
+                {GROUP_SITE.label}
+              </a>
+            </li>
+          </ul>
         </section>
       </div>
       <div className="site-footer__bar">
-        <div className="container">
-          <p className="site-footer__copyright" data-content-status={copyrightHolder.approval.status}>
-            © {year} {copyrightHolder.value}. All rights reserved.{' '}
-            <DraftMarker approvals={[copyrightHolder.approval]} inline>
-              Copyright holder pending.
-            </DraftMarker>
-          </p>
-        </div>
+        <p {...contentStatusAttr(workingName.approval)}>
+          © {year} {workingName.value}. All rights reserved.
+        </p>
       </div>
     </footer>
   )

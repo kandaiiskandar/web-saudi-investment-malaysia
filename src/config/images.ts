@@ -113,77 +113,32 @@ const suppliedRights = (matrixId: string, sourceFile: string): ImageRights => ({
   licence: null,
 })
 
+/**
+ * Rev 2 homepage (2026-12-11). Geometry copied from the reference site (saudiinvestment.group):
+ * full-bleed cover hero and a 7:9 portrait About image. Until the owner confirms which final
+ * photographs to use (reference files or Malaysian photography, brief §1.1), the slots use
+ * owner-supplied images already approved for this site: 02 (skyline, as on the reference
+ * hero) and 06 (towers). Crops: scripts/assets/build-rev2-assets.mjs.
+ */
 export const heroImage: ImageSlot = {
   id: 'hero',
-  description: 'Hero — illuminated world map with network connections (source 01)',
-  alt: 'Illuminated world map at night with glowing network lines connecting the continents',
-  desktop: photoVariant('hero', 'hero-global-investment', [12, 5], [640, 960, 1280, 1536], 1280),
-  mobile: photoVariant('hero', 'hero-global-investment-mobile', [4, 3], [480, 800, 1200], 800),
-  objectPosition: '50% 45%',
+  description: 'Hero — city skyline at dusk with a landmark tower (source 02)',
+  alt: '',
+  desktop: photoVariant('hero', 'hero-skyline', [16, 9], [640, 960, 1280, 1600], 1280),
+  mobile: photoVariant('hero', 'hero-skyline-mobile', [3, 4], [480, 675], 675),
+  objectPosition: '50% 50%',
   placeholder: false,
-  rights: suppliedRights('C-27', '01.jpeg'),
+  rights: suppliedRights('C-28', '02.jpeg'),
 }
 
-export const cardImages: Record<'about-sig' | 'investment-thesis' | 'where-we-are', ImageSlot> = {
-  'about-sig': {
-    id: 'card-about-sig',
-    description: 'Card C1 — city skyline at dusk with a landmark tower (source 02)',
-    alt: '',
-    desktop: photoVariant('cards', 'card-about-sig', [3, 2], [400, 800, 1200], 800),
-    objectPosition: '50% 40%',
-    placeholder: false,
-    rights: suppliedRights('C-28', '02.jpeg'),
-  },
-  'investment-thesis': {
-    id: 'card-investment-thesis',
-    description: 'Card C2 — hand with pen reviewing printed charts (source 03)',
-    alt: '',
-    desktop: photoVariant('cards', 'card-investment-thesis', [3, 2], [400, 800, 1200], 800),
-    objectPosition: '35% 50%',
-    placeholder: false,
-    rights: suppliedRights('C-28', '03.jpeg'),
-  },
-  'where-we-are': {
-    id: 'card-where-we-are',
-    description: 'Card C3 — glass globe on a dark blue surface (source 04)',
-    alt: '',
-    desktop: photoVariant('cards', 'card-global-presence', [3, 2], [400, 800, 1200], 800),
-    objectPosition: '65% 50%',
-    placeholder: false,
-    rights: suppliedRights('C-28', '04.jpeg'),
-  },
-}
-
-export type MediaBandId = 'collaboration' | 'growth' | 'sustainability'
-
-export const mediaBandImages: Record<MediaBandId, ImageSlot> = {
-  collaboration: {
-    id: 'band-collaboration',
-    description: 'Band B1 — interlocking glass puzzle pieces (source 05; 900 px source, see audit)',
-    alt: '',
-    desktop: photoVariant('banners', 'banner-strategic-collaboration', [16, 5], [640, 900], 900),
-    objectPosition: '35% 50%',
-    placeholder: false,
-    rights: suppliedRights('C-29', '05.jpeg'),
-  },
-  growth: {
-    id: 'band-growth',
-    description: 'Band B2 — glass office towers seen from below (source 06)',
-    alt: '',
-    desktop: photoVariant('banners', 'banner-corporate-growth', [16, 5], [640, 1280, 1536], 1280),
-    objectPosition: '50% 40%',
-    placeholder: false,
-    rights: suppliedRights('C-29', '06.jpeg'),
-  },
-  sustainability: {
-    id: 'band-sustainability',
-    description: 'Band B3 — wind turbines on green coastal hills (source 07)',
-    alt: '',
-    desktop: photoVariant('banners', 'banner-sustainable-future', [16, 5], [640, 1280, 1920], 1280),
-    objectPosition: '50% 60%',
-    placeholder: false,
-    rights: suppliedRights('C-29', '07.jpeg'),
-  },
+export const aboutImage: ImageSlot = {
+  id: 'about',
+  description: 'About the team — glass office towers seen from below (source 06)',
+  alt: '',
+  desktop: photoVariant('cards', 'about-towers', [7, 9], [400, 700], 700),
+  objectPosition: '50% 50%',
+  placeholder: false,
+  rights: suppliedRights('C-29', '06.jpeg'),
 }
 
 /**
@@ -245,4 +200,4 @@ export const favicon = {
   } satisfies ImageRights,
 }
 
-export const allImageSlots: ImageSlot[] = [heroImage, ...Object.values(cardImages), ...Object.values(mediaBandImages)]
+export const allImageSlots: ImageSlot[] = [heroImage, aboutImage]

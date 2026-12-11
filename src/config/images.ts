@@ -1,5 +1,5 @@
 import type { Approval } from './types'
-import { OWNER_APPROVAL_2026_12_11, OWNER_APPROVAL_2026_12_11_PHOTOS } from './ownerApproval'
+import { OWNER_APPROVAL_2026_12_11, OWNER_APPROVAL_2026_12_11_META, OWNER_APPROVAL_2026_12_11_PHOTOS } from './ownerApproval'
 
 /**
  * Image manifest — the only place image paths, dimensions, alt text and rights live.
@@ -87,19 +87,6 @@ const photoVariant = (
   }
 }
 
-/**
- * Rights for the eight images supplied by the project owner on 2026-12-09
- * (~/Downloads/web-image-saudi/01–08.jpeg). macOS download metadata records every file as
- * saved from images.openai.com via chatgpt.com; the creator and licence are NOT known.
- * Authorised for local integration and review only — see docs/assets/IMAGE_AUDIT.md.
- */
-/** Image-rights approval given in writing by the project owner (project chat, 2026-12-09 MYT). */
-const OWNER_IMAGE_APPROVAL = {
-  status: 'approved',
-  approvedBy: 'iskandar (project owner)',
-  approvedOn: '2026-12-09',
-  evidence: 'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B: "approve all the images" (2026-12-08T17:49:09Z)',
-} as const
 
 
 /**
@@ -171,22 +158,18 @@ export const logo = {
 }
 
 /**
- * S1 / C-30 — social sharing image (1200 × 630 JPEG, draft composition). Background = source 08
- * (rights unverified); logo = the unmodified 350 × 90 reference PNG (C-19 pending); text = draft
- * display name (C-01) + tagline (C-22) + domain. Rendered by scripts/assets/build-image-assets.mjs.
+ * S1 / C-30 — social sharing image (2026-12-11): the group logo on its own, unchanged, centred on
+ * white (600 × 600 JPEG), so link previews (e.g. WhatsApp) show just the logo, as they do for
+ * https://saudiinvestment.group/. Built by scripts/assets/build-og-logo.mjs from the logo file C-19.
  */
 export const socialImage = {
-  path: '/images/social/og-image.jpg' as PublicPath,
-  width: 1200,
-  height: 630,
+  path: '/images/social/og-logo.jpg' as PublicPath,
+  width: 600,
+  height: 600,
   type: 'image/jpeg',
   rights: {
-    approval: {
-      ...OWNER_IMAGE_APPROVAL,
-      matrixId: 'C-30',
-      note: 'Image rights approved by the owner. The text and logo inside the image still depend on C-01, C-19 and C-22, which are separate release items (not approved).',
-    },
-    source: 'Composed in-project: owner-supplied 08.jpeg background (images.openai.com via chatgpt.com, unverified) + reference logo + draft text',
+    approval: { ...OWNER_APPROVAL_2026_12_11_META, matrixId: 'C-30', note: 'Logo-only share image requested by the owner.' },
+    source: 'Composed in-project from public/images/branding/sig-logo-group-276x300.png (group logo, C-19) on white',
     licence: null,
   } satisfies ImageRights,
 }

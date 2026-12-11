@@ -35,3 +35,12 @@ export const OWNER_APPROVAL_2026_12_11_PHOTOS = {
   evidence:
     'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmKsGAwQvPBxUpKX1pd2acRf: "i approve all" (2026-12-11T11:33:03Z), answering whether to copy the Riyadh photos from saudiinvestment.group',
 } as const satisfies Omit<Approval, 'matrixId'>
+
+/** Owner approval of the homepage meta tags update (title, description, logo-only share image). */
+export const OWNER_APPROVAL_2026_12_11_META = {
+  status: 'approved',
+  approvedBy: 'iskandar (project owner)',
+  approvedOn: '2026-12-11',
+  evidence:
+    'Project chat messages cmsg_012NsDaF7nBePnrArMAqLDBm5DTFEpBzAm8QWU2RaMZBPX (title and description wording, logo-only share like saudiinvestment.group) and cmsg_012NsDaF7nBePnrArMAqLDBm8tyg15n837g6HHa6CyPaJj ("ok, create a new branch to update it and open a PR"), 2026-12-11',
+} as const satisfies Omit<Approval, 'matrixId'>

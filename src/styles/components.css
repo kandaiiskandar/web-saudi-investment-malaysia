@@ -354,9 +354,9 @@ a.site-nav__link:hover::after {
     margin-top: 0;
   }
 
+  /* As on the reference, the language selector stays in the mobile header beside the menu button. */
   .site-nav,
-  .header-cta,
-  .site-header__actions .lang-drop {
+  .header-cta {
     display: none;
   }
 
@@ -638,17 +638,14 @@ html:not(.js) .lang-drop__btn {
   background: rgba(255, 255, 255, 0.08);
 }
 
+/* Phones: the reference keeps the full-screen hero (100vh, 660 px minimum). */
 @media (max-width: 600px) {
   .hero {
-    height: auto;
-    min-height: 65vh;
-    max-height: none;
+    min-height: 660px;
   }
 
   .hero__content {
-    position: relative;
-    min-height: 65vh;
-    padding: calc(var(--header-h) + 2.5rem) 1.5rem 3rem;
+    padding: calc(var(--header-h) + 1rem) 1.5rem 4.5rem;
   }
 
   .hero__actions a,
@@ -884,10 +881,6 @@ a.text-link:hover {
     gap: 3rem;
   }
 
-  .about__picture img {
-    aspect-ratio: 16 / 10;
-  }
-
   .about__badge {
     right: 0;
     bottom: -1rem;
@@ -961,8 +954,17 @@ a.text-link:hover {
     padding: 3rem 1.5rem;
   }
 
-  .work__grid {
-    grid-template-columns: 1fr;
+  /* Reference statistics strip stays 2 × 2 on phones. */
+  .work__cell {
+    padding: 2rem 0.75rem;
+  }
+
+  .work__title {
+    font-size: 1.45rem;
+  }
+
+  .work__text {
+    font-size: 0.74rem;
   }
 }
 

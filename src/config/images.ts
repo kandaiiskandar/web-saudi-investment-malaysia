@@ -1,5 +1,5 @@
 import type { Approval } from './types'
-import { OWNER_APPROVAL_2026_12_11 } from './ownerApproval'
+import { OWNER_APPROVAL_2026_12_11, OWNER_APPROVAL_2026_12_11_PHOTOS } from './ownerApproval'
 
 /**
  * Image manifest — the only place image paths, dimensions, alt text and rights live.
@@ -101,59 +101,48 @@ const OWNER_IMAGE_APPROVAL = {
   evidence: 'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmUGCkgrri4VEiYtNUDR9B6B: "approve all the images" (2026-12-08T17:49:09Z)',
 } as const
 
-const suppliedRights = (matrixId: string, sourceFile: string): ImageRights => ({
+
+/**
+ * Rev 2 homepage (2026-12-11): the photos used on the visual master, https://saudiinvestment.group/,
+ * copied one to one at the owner's request (same files, same order, same cover treatment).
+ * Sources: /wp-content/uploads/2026/09/{img2,slide2,banner2}.jpg (hero rotation) and temp-700x900.jpg
+ * (About). Encoded by scripts/assets/build-rev2-assets.mjs --set=group; no recrop or edit.
+ */
+const groupPhotoRights = (matrixId: string, file: string): ImageRights => ({
   approval: {
-    ...OWNER_IMAGE_APPROVAL,
+    ...OWNER_APPROVAL_2026_12_11_PHOTOS,
     matrixId,
-    note:
-      'Approved by the project owner. Origin as recorded: downloaded via ChatGPT (images.openai.com); no creator or licence document is on file. ' +
-      'The owner accepts responsibility for the right to use it — see docs/implementation/ASSET_STATUS.md.',
+    note: 'Saudi Investment Group website photo reused unchanged on the SIG Malaysia site at the owner\'s request.',
   },
-  source: `Project owner, supplied 2026-12-09 as ${sourceFile} (download metadata: images.openai.com via chatgpt.com)`,
+  source: `https://saudiinvestment.group/wp-content/uploads/2026/09/${file} (downloaded 2026-12-11)`,
   licence: null,
 })
 
-/**
- * Rev 2 homepage (2026-12-11). Geometry copied from the reference site (saudiinvestment.group):
- * full-bleed cover hero and a 7:9 portrait About image. Until the owner confirms which final
- * photographs to use (reference files or Malaysian photography, brief §1.1), the slots use
- * owner-supplied images already approved for this site: 02 (skyline, as on the reference
- * hero) and 06 (towers). Crops: scripts/assets/build-rev2-assets.mjs.
- */
-export const heroImage: ImageSlot = {
-  id: 'hero',
-  description: 'Hero — city skyline at dusk with a landmark tower (source 02)',
+const groupHero = (n: 1 | 2 | 3, file: string, ratio: readonly [number, number], widths: readonly number[], jpg: number): ImageSlot => ({
+  id: n === 1 ? 'hero' : `hero-${n}`,
+  description: `Hero slide ${n} — Riyadh skyline (group website ${file})`,
   alt: '',
-  desktop: photoVariant('hero', 'hero-skyline', [16, 9], [640, 960, 1280, 1600], 1280),
-  mobile: photoVariant('hero', 'hero-skyline-mobile', [3, 4], [480, 675], 675),
+  desktop: photoVariant('hero', `group-hero-${n}`, ratio, widths, jpg),
   objectPosition: '50% 50%',
   placeholder: false,
-  rights: suppliedRights('C-28', '02.jpeg'),
-}
+  rights: groupPhotoRights('C-27', file),
+})
 
-/** Second hero slide (the reference hero rotates several photos). Stand-in: source 01, Phase 3.1 crops. */
-export const heroImage2: ImageSlot = {
-  id: 'hero-2',
-  description: 'Hero slide 2 — illuminated world map with network connections (source 01)',
-  alt: '',
-  desktop: photoVariant('hero', 'hero-global-investment', [12, 5], [640, 960, 1280, 1536], 1280),
-  mobile: photoVariant('hero', 'hero-global-investment-mobile', [4, 3], [480, 800, 1200], 800),
-  objectPosition: '50% 45%',
-  placeholder: false,
-  rights: suppliedRights('C-27', '01.jpeg'),
-}
-
-/** Hero slideshow order. */
-export const heroSlides: ImageSlot[] = [heroImage, heroImage2]
+export const heroSlides: ImageSlot[] = [
+  groupHero(1, 'img2.jpg', [3, 2], [640, 1024, 1536], 1024),
+  groupHero(2, 'slide2.jpg', [2560, 1340], [640, 1280, 1920], 1280),
+  groupHero(3, 'banner2.jpg', [16, 9], [640, 1280, 1920], 1280),
+]
+export const heroImage: ImageSlot = heroSlides[0]
 
 export const aboutImage: ImageSlot = {
   id: 'about',
-  description: 'About the team — glass office towers seen from below (source 06)',
+  description: 'About the team — historic clock tower (group website temp-700x900.jpg)',
   alt: '',
-  desktop: photoVariant('cards', 'about-towers', [7, 9], [400, 700], 700),
+  desktop: photoVariant('cards', 'group-about', [7, 9], [400, 700], 700),
   objectPosition: '50% 50%',
   placeholder: false,
-  rights: suppliedRights('C-29', '06.jpeg'),
+  rights: groupPhotoRights('C-28', 'temp-700x900.jpg'),
 }
 
 /**

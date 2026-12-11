@@ -11,7 +11,7 @@ Source: `SIG_Malaysia_Website_Brief_Rev2.pdf` (11 Dec 2026), supplied by the own
 ## Not done / open
 - **Sector cards** are not on the homepage: brief §02 does not list them (they belong to Investments, §4.3).
 - **Pages don't exist yet**, so the six menu items, "Meet SIG Malaysia" and "Contact the Malaysia Team" render as inactive text. "Get in Touch" and "Introduce an Opportunity" scroll to the closing invitation; "How We Work" scrolls to Our work.
-- **Images:** the owner asked for the reference images one to one. Downloading them needs the owner's OK (asked 2026-12-11). Until then the same geometry uses already-approved images: hero = 02 (skyline, same subject as the reference hero), About = 06 (7:9 portrait like the reference 700 × 900). The hero is a single image; the reference rotates three. Crops: `scripts/assets/build-rev2-assets.mjs`.
+- **Images (updated 2026-12-11):** the group website's photos are now used one to one (hero rotation img2 → slide2 → banner2, About temp-700x900), approved by the owner ("i approve all"). Encoded with `scripts/assets/build-rev2-assets.mjs --set=group`. Earlier note: the owner asked for the reference images one to one. Downloading them needs the owner's OK (asked 2026-12-11). Until then the same geometry uses already-approved images: hero = 02 (skyline, same subject as the reference hero), About = 06 (7:9 portrait like the reference 700 × 900). The hero is a single image; the reference rotates three. Crops: `scripts/assets/build-rev2-assets.mjs`.
 - **Logo (updated 2026-12-11):** the group logo copied unchanged from saudiinvestment.group (`public/images/branding/sig-logo-group-276x300.png`, owner approval "ok copy it in"). Shown white over the hero and gold when the header turns solid and in the footer, at the reference sizes. The SIG Malaysia logo treatment is still for Sheikh's approval. The favicon now uses the group site's own favicon set (copied unchanged; pending the owner's explicit OK). The social image still uses the old logo.
 - **Fonts** load from Google Fonts like the reference; self-hosting is a follow-up.
 - **Approval:** the owner approved all open items on 2026-12-11 ("approve all"): H-01–H-06, M-01, M-02, C-20. `npm run build` now passes (30/30). Sheikh sign-off (brief §1.3) is the owner's to obtain.
@@ -26,10 +26,10 @@ Second pass added: hero rotation with slide markers, progress bar and "Scroll" c
 | Brief | Requirement | Status |
 |---|---|---|
 | 1.1 | Reference nav order, typography, colours, spacing | Met |
-| 1.1 | Hero treatment (full-screen photo, gradient, rotation, markers, progress, scroll cue) | Met (2 stand-in slides; the reference rotates 3) |
+| 1.1 | Hero treatment (full-screen photo, gradient, rotation, markers, progress, scroll cue) | Met (same 3 photos, same order) |
 | 1.1 | Buttons, footer | Met |
 | 1.1 | Cards, gallery interaction | Not on the homepage (Investments / Gallery pages) |
-| 1.1 | Approved SIG assets + Malaysian photography, same crop | **Waiting on owner**: download OK for the reference images / logo, or Malaysian photos |
+| 1.1 | Approved SIG assets, same crop | Met: group photos and logo copied one to one (owner's choice over Malaysian photography) |
 | 1.1 | Logo leads to Home | Met (group logo copied unchanged, 2026-12-11) |
 | 1.1 | Menu order; Get in Touch in header | Met |
 | 1.1 | EN / العربية selector; RTL when Arabic is ready | Met (Arabic disabled until the reviewed edition) |

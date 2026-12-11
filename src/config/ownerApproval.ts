@@ -26,3 +26,12 @@ export const OWNER_APPROVAL_2026_12_11 = {
   evidence:
     'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmFAogmZ4PJUUrxdsrXGYcwx: "approve all" (2026-12-11T11:29:18Z), after the favicon approval request and the question whether to merge PR 5',
 } as const satisfies Omit<Approval, 'matrixId'>
+
+/** Owner approval to copy the group website's homepage photos (hero rotation + About image). */
+export const OWNER_APPROVAL_2026_12_11_PHOTOS = {
+  status: 'approved',
+  approvedBy: 'iskandar (project owner)',
+  approvedOn: '2026-12-11',
+  evidence:
+    'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmKsGAwQvPBxUpKX1pd2acRf: "i approve all" (2026-12-11T11:33:03Z), answering whether to copy the Riyadh photos from saudiinvestment.group',
+} as const satisfies Omit<Approval, 'matrixId'>

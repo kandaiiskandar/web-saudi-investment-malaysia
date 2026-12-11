@@ -12,7 +12,7 @@ Source: `SIG_Malaysia_Website_Brief_Rev2.pdf` (11 Dec 2026), supplied by the own
 - **Sector cards** are not on the homepage: brief §02 does not list them (they belong to Investments, §4.3).
 - **Pages don't exist yet**, so the six menu items, "Meet SIG Malaysia" and "Contact the Malaysia Team" render as inactive text. "Get in Touch" and "Introduce an Opportunity" scroll to the closing invitation; "How We Work" scrolls to Our work.
 - **Images:** the owner asked for the reference images one to one. Downloading them needs the owner's OK (asked 2026-12-11). Until then the same geometry uses already-approved images: hero = 02 (skyline, same subject as the reference hero), About = 06 (7:9 portrait like the reference 700 × 900). The hero is a single image; the reference rotates three. Crops: `scripts/assets/build-rev2-assets.mjs`.
-- **Logo:** the 350 × 90 reference PNG, shown white over the hero/footer. Its emblem becomes a plain white disc there; the reference site's own logo file would fix this.
+- **Logo (updated 2026-12-11):** the group logo copied unchanged from saudiinvestment.group (`public/images/branding/sig-logo-group-276x300.png`, owner approval "ok copy it in"). Shown white over the hero and gold when the header turns solid and in the footer, at the reference sizes. The SIG Malaysia logo treatment is still for Sheikh's approval. The favicon and social image still use the old logo.
 - **Fonts** load from Google Fonts like the reference; self-hosting is a follow-up.
 - **Approval:** items H-01–H-06 are `pending` (brief §1.3: the homepage preview goes to Sheikh for approval). `npm run build` is therefore blocked; `npm run build:local` builds the preview.
 
@@ -30,7 +30,7 @@ Second pass added: hero rotation with slide markers, progress bar and "Scroll" c
 | 1.1 | Buttons, footer | Met |
 | 1.1 | Cards, gallery interaction | Not on the homepage (Investments / Gallery pages) |
 | 1.1 | Approved SIG assets + Malaysian photography, same crop | **Waiting on owner**: download OK for the reference images / logo, or Malaysian photos |
-| 1.1 | Logo leads to Home | Met (shows as a white disc over dark until the reference logo file is used) |
+| 1.1 | Logo leads to Home | Met (group logo copied unchanged, 2026-12-11) |
 | 1.1 | Menu order; Get in Touch in header | Met |
 | 1.1 | EN / العربية selector; RTL when Arabic is ready | Met (Arabic disabled until the reviewed edition) |
 | 1.2 | Malaysian support role in first screen and footer | Met |

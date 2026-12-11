@@ -157,22 +157,26 @@ export const aboutImage: ImageSlot = {
 }
 
 /**
- * L1 / C-19 — logo. No supplied master exists in the repository (checked 2026-12-09).
- * This is the discovery reference PNG, copied byte-for-byte (unmodified) for local review only.
- * Provenance: docs/discovery/reference-assets/original-logo-3.png, captured from
- * https://www.saudi-investment-group.com/ on 2026-12-08 (350 × 90, RGBA PNG).
+ * L1 / C-19 — logo. Rev 2 (2026-12-11): the group logo from the visual master, copied unchanged
+ * (byte-for-byte) at the owner's request: https://saudiinvestment.group/wp-content/uploads/2026/09/sig-logo.png
+ * (276 × 300 RGBA PNG, SHA-256 446a32ef…87f6, downloaded 2026-12-11). Shown white over the hero and
+ * in its original gold on light backgrounds, as the reference does. The SIG Malaysia logo treatment
+ * is still for Sheikh's approval (brief §1.3).
  */
 export const logo = {
-  path: '/images/branding/sig-logo-reference-350x90.png' as PublicPath,
-  width: 350,
-  height: 90,
+  path: '/images/branding/sig-logo-group-276x300.png' as PublicPath,
+  width: 276,
+  height: 300,
   rights: {
     approval: {
-      ...OWNER_APPROVAL_2026_12_09,
+      status: 'approved',
       matrixId: 'C-19',
-      note: 'Reference copy from the original website. Needs supplied master file + written usage confirmation for the Malaysian domain.',
+      approvedBy: 'iskandar (project owner)',
+      approvedOn: '2026-12-11',
+      evidence: 'Project chat message cmsg_012NsDaF7nBePnrArMAqLDBmG2A3bAcLVDRFgajh3Bmysx: "ok copy it in" (2026-12-11T11:18:38Z), answering whether to copy the group logo',
+      note: 'Group logo used unchanged; final SIG Malaysia logo treatment awaits Sheikh approval (brief §1.3).',
     },
-    source: 'docs/discovery/reference-assets/original-logo-3.png (saudi-investment-group.com, captured 2026-12-08)',
+    source: 'https://saudiinvestment.group/wp-content/uploads/2026/09/sig-logo.png (Saudi Investment Group website)',
     licence: null,
   } satisfies ImageRights,
 }

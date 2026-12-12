@@ -1,5 +1,5 @@
 import type { Governed } from './types'
-import { OWNER_APPROVAL_2026_12_09 } from './ownerApproval'
+import { OWNER_APPROVAL_2026_12_09, OWNER_APPROVAL_2026_12_11_META } from './ownerApproval'
 
 /** Canonical production origin (Phase 3 brief §3). Not a corporate claim; used for absolute URLs. */
 export const SITE_ORIGIN = 'https://saudiinvestmentgroupmalaysia.com'
@@ -10,13 +10,13 @@ export const THEME_COLOR = '#1c2330'
 
 /** C-01 — proposed display name. Pending client confirmation (OQ 3). */
 export const displayName: Governed<string> = {
-  value: 'Saudi Investment Group Malaysia',
+  value: 'SIG Malaysia',
   approval: {
-    ...OWNER_APPROVAL_2026_12_09,
+    ...OWNER_APPROVAL_2026_12_11_META,
     matrixId: 'C-01',
-    note: 'Local draft display name from the Phase 3 brief; client has not confirmed the name.',
+    note: 'Organisation name in structured data, aligned with the working name "SIG Malaysia" (Rev 2 brief).',
   },
-  source: 'Phase 3 brief §9 (local draft display name)',
+  source: 'SIG_Malaysia_Website_Brief_Rev2.pdf (working name); owner meta tags update 2026-12-11',
 }
 
 /** C-03 — short name used by the original site. */

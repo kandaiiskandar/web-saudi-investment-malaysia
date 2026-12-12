@@ -1,5 +1,5 @@
 import type { Governed } from './types'
-import { OWNER_APPROVAL_2026_12_09, OWNER_APPROVAL_2026_12_11 } from './ownerApproval'
+import { OWNER_APPROVAL_2026_12_09, OWNER_APPROVAL_2026_12_11_META } from './ownerApproval'
 
 /**
  * Page metadata — the single source of truth for <title>, description, Open Graph,
@@ -7,29 +7,26 @@ import { OWNER_APPROVAL_2026_12_09, OWNER_APPROVAL_2026_12_11 } from './ownerApp
  * by src/head/renderHead.ts; index.html contains only the <!--app-head--> placeholder.
  */
 
-/**
- * M-01 — Rev 2 (2026-12-11): working name + the brief's hero heading (§1.3, §2.1).
- * Pending with the rest of the Rev 2 homepage (Sheikh approval, brief §1.3).
- */
+/** M-01 — homepage title (owner's wording, 2026-12-11). Also used for og:title and twitter:title. */
 export const pageTitle: Governed<string> = {
-  value: 'SIG Malaysia | Supporting Saudi Investment Group in Malaysia',
-  approval: { ...OWNER_APPROVAL_2026_12_11, matrixId: 'M-01', note: 'Rev 2: working name + hero heading from the brief; awaiting homepage approval.' },
-  source: 'SIG_Malaysia_Website_Brief_Rev2.pdf §1.3 + §2.1',
+  value: 'Supporting Saudi Investment Group in Malaysia',
+  approval: { ...OWNER_APPROVAL_2026_12_11_META, matrixId: 'M-01', note: 'Owner-supplied title (the hero heading).' },
+  source: 'Owner message 2026-12-11; hero heading in SIG_Malaysia_Website_Brief_Rev2.pdf §2.1',
 }
 
-/** M-02 — Rev 2: the brief's footer standing description, verbatim (§6.3). */
+/** M-02 — homepage description (owner's wording: the hero intro). Also used for og/twitter. */
 export const pageDescription: Governed<string> = {
   value:
-    'SIG Malaysia supports Saudi Investment Group through local research, project introductions and coordination with Malaysian partners.',
-  approval: { ...OWNER_APPROVAL_2026_12_11, matrixId: 'M-02', note: 'Rev 2: standing description from the brief §6.3; awaiting homepage approval.' },
-  source: 'SIG_Malaysia_Website_Brief_Rev2.pdf §6.3',
+    'We help Saudi Investment Group understand Malaysian opportunities. We meet local businesses, gather the facts behind their proposals and coordinate the next steps when SIG wishes to take a closer look.',
+  approval: { ...OWNER_APPROVAL_2026_12_11_META, matrixId: 'M-02', note: 'Owner-supplied description (the hero intro, verbatim).' },
+  source: 'Owner message 2026-12-11; hero intro in SIG_Malaysia_Website_Brief_Rev2.pdf §2.1',
 }
 
-/** M-03 — social title/description reuse M-01/M-02; image alt below. */
+/** M-03 — social image alt: the share image is the group logo on its own. */
 export const socialImageAlt: Governed<string> = {
-  value: 'Saudi Investment Group logo with the name Saudi Investment Group Malaysia, the tagline Invest. Improve. Innovate. and a network globe on navy blue',
-  approval: { ...OWNER_APPROVAL_2026_12_09, matrixId: 'M-03', note: 'Describes the final OG image; depends on C-01 and C-30.' },
-  source: 'SOCIAL_SHARING_SPECIFICATION.md §1',
+  value: 'Saudi Investment Group logo',
+  approval: { ...OWNER_APPROVAL_2026_12_11_META, matrixId: 'M-03', note: 'Describes the logo-only share image.' },
+  source: 'public/images/social/og-logo.jpg',
 }
 
 /** M-04 — the structured-data graph as a whole (fields are emitted per their own approvals). */

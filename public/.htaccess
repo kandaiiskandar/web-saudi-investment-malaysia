@@ -2,6 +2,24 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# ---------------------------------------------------------------------------
+# MAINTENANCE MODE (client request, 2026-12-15)
+# While the file /maintenance.on exists next to this .htaccess, every page
+# request gets HTTP 503 "temporarily unavailable" with /maintenance.html.
+# The site's own files stay on the server, untouched.
+#   Turn OFF: delete (or rename) maintenance.on on the server. No other change.
+#   Turn ON again: put an empty file named maintenance.on back.
+# 503 tells search engines the outage is temporary, so rankings are kept.
+# ---------------------------------------------------------------------------
+ErrorDocument 503 /maintenance.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{DOCUMENT_ROOT}/maintenance.on -f
+  RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+  RewriteCond %{REQUEST_URI} !^/robots\.txt$
+  RewriteRule ^ - [R=503,L]
+</IfModule>
+
 # Cache hashed build assets for a long time; always revalidate index.html.
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|woff2?)$">
